@@ -13,16 +13,9 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Before publishing
+## Personalize
 
-Edit `src/data/portfolio.ts` to tailor the site to any profession, industry, or kind of work. Replace the visible prompts with your own information before publishing:
-
-- Your role, introduction, about text, principles, and project summaries.
-- Your email and LinkedIn URL. The GitHub profile link is set to `mohammedibrahim-914`.
-- Project titles, categories, and links.
-- The `metadataBase` URL in `src/app/layout.tsx`.
-
-The starter copy is generic and deliberately includes prompts. Replace it with accurate details; no metrics or achievements are assumed.
+Edit `src/data/portfolio.ts` to update the name, role, introduction, about text, principles, project summaries, dates, collaborator credits, and social links. Project cards currently point to public GitHub repositories. Replace `metadataBase` in `src/app/layout.tsx` with the final site domain before launch.
 
 ## Production build
 

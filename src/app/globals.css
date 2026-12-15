@@ -88,8 +88,10 @@ canvas[data-unavailable="true"] + .scene-fallback { display: grid; }
 .visual-stamp { right: 15px; bottom: 15px; border: 1px solid var(--border-subtle); border-radius: var(--r-pill); padding: 7px 9px; }
 .project-info { padding: 21px 21px 23px; }
 .project-category { color: var(--text-muted); font: 8px var(--font-mono); letter-spacing: .08em; }
-.project-info h3 { margin: 10px 0 8px; font: 600 18px var(--font-display); letter-spacing: -.04em; }
-.project-info p { min-height: 62px; margin: 0; color: var(--text-secondary); font-size: 11px; line-height: 1.75; }
+.project-info h3 { margin: 10px 0 5px; font: 600 18px var(--font-display); letter-spacing: -.04em; }
+.project-byline { min-height: 22px; margin-bottom: 10px; color: var(--text-muted); font: 7px/1.55 var(--font-mono); }
+.project-byline span { color: var(--signal-bright); padding: 0 2px; }
+.project-info p { min-height: 154px; margin: 0; color: var(--text-secondary); font-size: 11px; line-height: 1.75; }
 .project-link { display: inline-flex; align-items: center; margin-top: 17px; color: var(--text-primary); font-size: 10px; font-weight: 500; }
 .project-link .arrow { color: var(--signal-bright); }
 .work-note { margin-top: 17px; color: var(--text-muted); font: 8px var(--font-mono); }
@@ -144,7 +146,7 @@ canvas[data-unavailable="true"] + .scene-fallback { display: grid; }
   .hero-meta { flex-wrap: wrap; font-size: 8px; gap: 8px; }
   .project-list { gap: 10px; }
   .project-info { padding: 18px 15px 20px; }
-  .project-info p { min-height: 82px; }
+  .project-info p { min-height: 154px; }
   .about { gap: 6%; }
   .research { gap: 5%; }
   .chain-step { min-width: 83px; }

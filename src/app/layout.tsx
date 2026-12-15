@@ -3,7 +3,7 @@ import { portfolio } from "@/data/portfolio";
 import "./globals.css";
 
 const portfolioTitle = `${portfolio.name} — Portfolio`;
-const portfolioDescription = `Selected work, experience, and ideas from ${portfolio.name}.`;
+const portfolioDescription = `Selected projects in AI, workflow automation, and blockchain by ${portfolio.name}.`;
 
 export const metadata: Metadata = {
   title: portfolioTitle,
