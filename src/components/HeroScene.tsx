@@ -1,0 +1,159 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+import { createSpring, registerD3Motion } from "@/lib/d3motion-core.js";
+
+declare global {
+  interface Window {
+    __D3_EXPORTING__?: boolean;
+  }
+}
+
+export function HeroScene() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+    } catch {
+      canvas.dataset.unavailable = "true";
+      return;
+    }
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 40);
+    camera.position.set(0, 0, 7.1);
+    scene.add(new THREE.AmbientLight(0xffffff, 1.35));
+
+    const key = new THREE.DirectionalLight(0xf7f7f5, 3.2);
+    key.position.set(-3.5, 4.2, 5);
+    scene.add(key);
+    const blueLight = new THREE.PointLight(0x2563eb, 28, 8, 2);
+    blueLight.position.set(-2, 1.5, 2.8);
+    scene.add(blueLight);
+    const rimLight = new THREE.PointLight(0xffffff, 14, 8, 2);
+    rimLight.position.set(3, -2, 1);
+    scene.add(rimLight);
+
+    const sculpture = new THREE.Group();
+    scene.add(sculpture);
+    const body = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(0.88, 0.215, 200, 32, 2, 3),
+      new THREE.MeshPhysicalMaterial({ color: 0x777b83, metalness: 0.78, roughness: 0.24, clearcoat: 0.9, clearcoatRoughness: 0.18 }),
+    );
+    sculpture.add(body);
+
+    const orbitOne = new THREE.Mesh(
+      new THREE.TorusGeometry(1.48, 0.012, 8, 220),
+      new THREE.MeshStandardMaterial({ color: 0xd4d5d8, metalness: 0.58, roughness: 0.42 }),
+    );
+    orbitOne.rotation.set(0.83, 0.14, -0.38);
+    sculpture.add(orbitOne);
+
+    const orbitTwo = new THREE.Mesh(
+      new THREE.TorusGeometry(1.27, 0.009, 8, 220),
+      new THREE.MeshStandardMaterial({ color: 0x555960, metalness: 0.55, roughness: 0.5 }),
+    );
+    orbitTwo.rotation.set(1.34, -0.48, 0.56);
+    sculpture.add(orbitTwo);
+
+    const core = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.25, 4),
+      new THREE.MeshPhysicalMaterial({ color: 0x3b82f6, metalness: 0.2, roughness: 0.18, clearcoat: 1, emissive: 0x0d2a70, emissiveIntensity: 0.3 }),
+    );
+    sculpture.add(core);
+
+    const satelliteTrack = new THREE.Group();
+    sculpture.add(satelliteTrack);
+    const satellite = new THREE.Mesh(
+      new THREE.SphereGeometry(0.085, 32, 32),
+      new THREE.MeshStandardMaterial({ color: 0xf4f4f5, metalness: 0.65, roughness: 0.25 }),
+    );
+    satellite.position.set(1.44, 0, 0);
+    satelliteTrack.add(satellite);
+
+    const pointerX = createSpring(0, "follow");
+    const pointerY = createSpring(0, "follow");
+    let targetX = 0;
+    let targetY = 0;
+    let lastFrame = performance.now();
+    let raf = 0;
+    let reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.6);
+      renderer.setPixelRatio(ratio);
+      renderer.setSize(rect.width, rect.height, false);
+      camera.aspect = rect.width / rect.height;
+      camera.updateProjectionMatrix();
+    };
+
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(canvas);
+    resize();
+
+    const paint = (t: number, px: number, py: number) => {
+      sculpture.rotation.set(Math.sin(t * 0.21) * 0.075 + py * 0.14, t * 0.12 + px * 0.2, Math.sin(t * 0.16) * 0.045);
+      orbitOne.rotation.z = -0.38 + t * 0.055;
+      orbitTwo.rotation.y = -0.48 + t * 0.04;
+      satelliteTrack.rotation.set(0.35 + Math.sin(t * 0.18) * 0.06, 0.24, t * 0.22);
+      core.scale.setScalar(1 + (reducedMotion ? 0 : Math.sin(t * 1.2) * 0.025));
+      renderer.render(scene, camera);
+    };
+
+    registerD3Motion({ duration: 8, fps: 60, width: 1920, height: 1080, autoPlay: false, renderAt: (t: number) => { paint(t, 0, 0); return false; } });
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (reducedMotion) return;
+      const rect = canvas.getBoundingClientRect();
+      targetX = THREE.MathUtils.clamp(((event.clientX - rect.left) / rect.width - 0.5) * 2, -1, 1);
+      targetY = THREE.MathUtils.clamp(((event.clientY - rect.top) / rect.height - 0.5) * 2, -1, 1);
+    };
+    const onPointerLeave = () => { targetX = 0; targetY = 0; };
+    const onMotionPreference = (event: MediaQueryListEvent) => {
+      reducedMotion = event.matches;
+      if (reducedMotion) onPointerLeave();
+    };
+    canvas.addEventListener("pointermove", onPointerMove);
+    canvas.addEventListener("pointerleave", onPointerLeave);
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    motionQuery.addEventListener("change", onMotionPreference);
+
+    const loop = (now: number) => {
+      const dt = Math.min((now - lastFrame) / 1000, 1 / 30);
+      lastFrame = now;
+      if (!window.__D3_EXPORTING__) {
+        pointerX.setTarget(targetX);
+        pointerY.setTarget(targetY);
+        paint(now / 1000, reducedMotion ? 0 : pointerX.step(dt), reducedMotion ? 0 : pointerY.step(dt));
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      resizeObserver.disconnect();
+      canvas.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("pointerleave", onPointerLeave);
+      motionQuery.removeEventListener("change", onMotionPreference);
+      sculpture.traverse((object) => {
+        if (object instanceof THREE.Mesh) {
+          object.geometry.dispose();
+          const materials = Array.isArray(object.material) ? object.material : [object.material];
+          materials.forEach((material) => material.dispose());
+        }
+      });
+      renderer.dispose();
+    };
+  }, []);
+
+  return <div className="hero-scene"><canvas ref={canvasRef} aria-hidden="true" /><div className="scene-fallback" aria-hidden="true"><span /><i /></div><div className="scene-caption">A little curiosity goes a long way <span>✳</span></div></div>;
+}

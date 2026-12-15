@@ -40,4 +40,6 @@ Import this repository in [Vercel](https://vercel.com/new). Vercel detects Next.
 - Next.js 16 App Router
 - React 19
 - TypeScript
-- Plain CSS with responsive layouts and reduced-motion support
+- Three.js WebGL hero scene with a static fallback
+- D3 Motion springs for pointer-follow interactions, plus a deterministic `window.d3Motion.renderAt(t)` hook
+- Responsive CSS with reduced-motion support and keyboard-visible focus styles

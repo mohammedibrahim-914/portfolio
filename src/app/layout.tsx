@@ -1,19 +1,23 @@
 import type { Metadata, Viewport } from "next";
+import { portfolio } from "@/data/portfolio";
 import "./globals.css";
 
+const portfolioTitle = `${portfolio.name} — Portfolio`;
+const portfolioDescription = `Selected work, experience, and ideas from ${portfolio.name}.`;
+
 export const metadata: Metadata = {
-  title: "Mohammed Ibrahim — Portfolio",
-  description: "Selected work, experience, and ideas from Mohammed Ibrahim.",
+  title: portfolioTitle,
+  description: portfolioDescription,
   metadataBase: new URL("https://example.com"),
   openGraph: {
-    title: "Mohammed Ibrahim — Portfolio",
-    description: "Selected work, experience, and ideas from Mohammed Ibrahim.",
+    title: portfolioTitle,
+    description: portfolioDescription,
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f2f0e9",
+  themeColor: "#09090b",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

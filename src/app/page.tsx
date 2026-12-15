@@ -1,19 +1,22 @@
 import { portfolio } from "@/data/portfolio";
+import { HeroScene } from "@/components/HeroScene";
+import { MagneticLink } from "@/components/MagneticLink";
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true" className="arrow">{diagonal ? "↗" : "→"}</span>;
 }
 
 export default function Home() {
+  const initials = portfolio.name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase();
   return (
     <main>
       <div className="page-shell">
         <header className="topbar">
-          <a className="wordmark" href="#home" aria-label="Home">MI<span>.</span></a>
+          <a className="wordmark" href="#home" aria-label="Home">{initials}<span>.</span></a>
           <nav aria-label="Main navigation">
             <a href="#work">Work</a><a href="#about">About</a><a href="#approach">Approach</a>
           </nav>
-          <a className="nav-cta" href="#contact">Let&apos;s talk <Arrow diagonal /></a>
+          <MagneticLink className="nav-cta" href="#contact">Let&apos;s talk <Arrow diagonal /></MagneticLink>
         </header>
 
         <section className="hero" id="home">
@@ -21,18 +24,10 @@ export default function Home() {
             <div className="eyebrow"><span className="status-dot" /> {portfolio.role}</div>
             <h1>{portfolio.headline[0]}<br /><span className="highlight">{portfolio.headline[1]}</span></h1>
             <p className="hero-intro">I&apos;m <strong>{portfolio.name}</strong>. {portfolio.intro}</p>
-            <div className="hero-actions"><a className="button button-dark" href="#work">Explore my work <Arrow /></a><a className="text-link" href="#about">A little about me <Arrow diagonal /></a></div>
+            <div className="hero-actions"><MagneticLink className="button button-dark" href="#work">Explore my work <Arrow /></MagneticLink><a className="text-link" href="#about">A little about me <Arrow diagonal /></a></div>
             <div className="hero-meta"><span>SELECTED WORK</span><i /><span>EXPERIENCE</span><i /><span>IDEAS</span></div>
           </div>
-          <div className="hero-art" aria-label="Illustration of an idea becoming finished work" role="img">
-            <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-            <div className="art-note note-top"><span className="note-icon">✳</span><span>Idea to<br /><b>impact</b></span></div>
-            <div className="art-core"><span className="core-spark">✳</span><span>MAKE<br />IT<br /><b>MATTER</b></span></div>
-            <div className="art-node node-ai">GOOD<br /><small>ideas</small></div><div className="art-node node-flow"><span>↘</span><small>real work</small></div>
-            <div className="art-note note-bottom"><span className="note-icon">⌘</span><span>Built with<br /><b>intention</b></span></div>
-            <span className="art-label label-one">THINK</span><span className="art-label label-two">MAKE</span><span className="art-label label-three">REFINE</span>
-            <div className="art-caption">Curiosity, craft<br />and a point of view.</div>
-          </div>
+          <HeroScene />
           <a className="scroll-cue" href="#work"><span /> SCROLL TO EXPLORE</a>
         </section>
 
@@ -57,9 +52,9 @@ export default function Home() {
           <div className="research-visual" aria-label="A three step creative process" role="img"><div className="chain-line" /><div className="chain-step step-a"><span>01</span><b>Understand</b><small>Find the why</small></div><div className="chain-step step-b"><span>02</span><b>Create</b><small>Make a first pass</small></div><div className="chain-step step-c"><span>03</span><b>Refine</b><small>Get the details right</small></div><div className="chain-center">MAKE<br /><span>≋</span></div><div className="chain-tag">A FLEXIBLE PROCESS</div></div>
         </section>
 
-        <section className="contact" id="contact"><div className="contact-spark">✳</div><div className="eyebrow">HAVE SOMETHING IN MIND?</div><h2>Let&apos;s make<br />something <span>matter.</span></h2><p>I&apos;m always glad to hear about interesting projects, collaborations, and good questions.</p><a className="button button-light" href={`mailto:${portfolio.email}`}>Get in touch <Arrow diagonal /></a><div className="contact-placeholder">Replace the email placeholder in <code>src/data/portfolio.ts</code>.</div></section>
+        <section className="contact" id="contact"><div className="contact-spark">✳</div><div className="eyebrow">HAVE SOMETHING IN MIND?</div><h2>Let&apos;s make<br />something <span>matter.</span></h2><p>I&apos;m always glad to hear about interesting projects, collaborations, and good questions.</p><MagneticLink className="button button-light" href={`mailto:${portfolio.email}`}>Get in touch <Arrow diagonal /></MagneticLink><div className="contact-placeholder">Replace the email placeholder in <code>src/data/portfolio.ts</code>.</div></section>
 
-        <footer className="footer"><a className="wordmark" href="#home">MI<span>.</span></a><span>Designed with curiosity · Built with care</span><div className="social-links"><a href={portfolio.github} aria-label="GitHub profile">GH</a><a href={portfolio.linkedin} aria-label="LinkedIn profile">IN</a></div><span className="footer-year">© 2026</span></footer>
+        <footer className="footer"><a className="wordmark" href="#home">{initials}<span>.</span></a><span>Designed with curiosity · Built with care</span><div className="social-links"><a href={portfolio.github} aria-label="GitHub profile">GH</a><a href={portfolio.linkedin} aria-label="LinkedIn profile">IN</a></div><span className="footer-year">© 2026</span></footer>
       </div>
     </main>
   );
