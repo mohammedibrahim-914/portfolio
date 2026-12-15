@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { portfolio } from "@/data/portfolio";
 import "./globals.css";
 
-const portfolioTitle = `${portfolio.name} — Portfolio`;
-const portfolioDescription = `Selected projects in AI, workflow automation, and blockchain by ${portfolio.name}.`;
+const portfolioTitle = `${portfolio.name} — Computer Engineering & AI Software`;
+const portfolioDescription = `Computer Engineering student and AI software builder creating full-stack applications, workflow systems, and AI-assisted prototypes.`;
 
 export const metadata: Metadata = {
   title: portfolioTitle,

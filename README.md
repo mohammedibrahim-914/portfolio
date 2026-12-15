@@ -15,7 +15,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Personalize
 
-Edit `src/data/portfolio.ts` to update the name, role, introduction, about text, principles, project summaries, dates, collaborator credits, and social links. Project cards currently point to public GitHub repositories. Replace `metadataBase` in `src/app/layout.tsx` with the final site domain before launch.
+Edit `src/data/portfolio.ts` to update the role, introduction, About copy, project summaries, dates, experience, education, certifications, research, tools, and social links. The portrait is `public/mohammed-ibrahim.jpg`. Replace `metadataBase` in `src/app/layout.tsx` with the final site domain before launch.
 
 ## Production build
 
@@ -34,5 +34,6 @@ Import this repository in [Vercel](https://vercel.com/new). Vercel detects Next.
 - React 19
 - TypeScript
 - Three.js WebGL hero scene with a static fallback
+- Simple Icons technology and social marks
 - D3 Motion springs for pointer-follow interactions, plus a deterministic `window.d3Motion.renderAt(t)` hook
 - Responsive CSS with reduced-motion support and keyboard-visible focus styles
