@@ -33,10 +33,16 @@ export function HeroScene() {
     const key = new THREE.DirectionalLight(0xf7f7f5, 3.2);
     key.position.set(-3.5, 4.2, 5);
     scene.add(key);
-    const blueLight = new THREE.PointLight(0x2563eb, 28, 8, 2);
+    const blueLight = new THREE.PointLight(0x173c67, 32, 8, 2);
     blueLight.position.set(-2, 1.5, 2.8);
     scene.add(blueLight);
-    const rimLight = new THREE.PointLight(0xffffff, 14, 8, 2);
+    const goldLight = new THREE.PointLight(0xe4bd69, 20, 7, 2);
+    goldLight.position.set(2.3, 1.6, 2.2);
+    scene.add(goldLight);
+    const redLight = new THREE.PointLight(0xd6534b, 12, 6, 2);
+    redLight.position.set(-2.5, -1.8, 1.4);
+    scene.add(redLight);
+    const rimLight = new THREE.PointLight(0xf4f0e8, 14, 8, 2);
     rimLight.position.set(3, -2, 1);
     scene.add(rimLight);
 
@@ -44,27 +50,27 @@ export function HeroScene() {
     scene.add(sculpture);
     const body = new THREE.Mesh(
       new THREE.TorusKnotGeometry(0.88, 0.215, 200, 32, 2, 3),
-      new THREE.MeshPhysicalMaterial({ color: 0x777b83, metalness: 0.78, roughness: 0.24, clearcoat: 0.9, clearcoatRoughness: 0.18 }),
+      new THREE.MeshPhysicalMaterial({ color: 0x43536a, metalness: 0.82, roughness: 0.22, clearcoat: 0.9, clearcoatRoughness: 0.18 }),
     );
     sculpture.add(body);
 
     const orbitOne = new THREE.Mesh(
       new THREE.TorusGeometry(1.48, 0.012, 8, 220),
-      new THREE.MeshStandardMaterial({ color: 0xd4d5d8, metalness: 0.58, roughness: 0.42 }),
+      new THREE.MeshStandardMaterial({ color: 0xe4bd69, metalness: 0.72, roughness: 0.32 }),
     );
     orbitOne.rotation.set(0.83, 0.14, -0.38);
     sculpture.add(orbitOne);
 
     const orbitTwo = new THREE.Mesh(
       new THREE.TorusGeometry(1.27, 0.009, 8, 220),
-      new THREE.MeshStandardMaterial({ color: 0x555960, metalness: 0.55, roughness: 0.5 }),
+      new THREE.MeshStandardMaterial({ color: 0x607993, metalness: 0.7, roughness: 0.38 }),
     );
     orbitTwo.rotation.set(1.34, -0.48, 0.56);
     sculpture.add(orbitTwo);
 
     const core = new THREE.Mesh(
       new THREE.IcosahedronGeometry(0.25, 4),
-      new THREE.MeshPhysicalMaterial({ color: 0x3b82f6, metalness: 0.2, roughness: 0.18, clearcoat: 1, emissive: 0x0d2a70, emissiveIntensity: 0.3 }),
+      new THREE.MeshPhysicalMaterial({ color: 0xd6534b, metalness: 0.32, roughness: 0.18, clearcoat: 1, emissive: 0x5b1b23, emissiveIntensity: 0.38 }),
     );
     sculpture.add(core);
 
@@ -72,7 +78,7 @@ export function HeroScene() {
     sculpture.add(satelliteTrack);
     const satellite = new THREE.Mesh(
       new THREE.SphereGeometry(0.085, 32, 32),
-      new THREE.MeshStandardMaterial({ color: 0xf4f4f5, metalness: 0.65, roughness: 0.25 }),
+      new THREE.MeshStandardMaterial({ color: 0xf0d38e, metalness: 0.7, roughness: 0.2 }),
     );
     satellite.position.set(1.44, 0, 0);
     satelliteTrack.add(satellite);

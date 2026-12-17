@@ -3,6 +3,9 @@ import { portfolio } from "@/data/portfolio";
 import { HeroScene } from "@/components/HeroScene";
 import { MagneticLink } from "@/components/MagneticLink";
 import { SocialLinks, Toolbox } from "@/components/Toolbox";
+import { ProjectArtwork } from "@/components/ProjectArtwork";
+import { Reveal } from "@/components/Reveal";
+import { VaultIntro } from "@/components/VaultIntro";
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true" className="arrow">{diagonal ? "↗" : "→"}</span>;
@@ -12,6 +15,8 @@ export default function Home() {
   const initials = portfolio.name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase();
 
   return (
+    <>
+    <VaultIntro />
     <main>
       <div className="page-shell">
         <header className="topbar">
@@ -37,16 +42,18 @@ export default function Home() {
         <section className="work section" id="work">
           <div className="section-heading"><div><div className="eyebrow">SELECTED WORK <span className="heading-rule" /></div><h2>Products, systems, and ideas.</h2></div><p>Projects exploring AI, creator tools, workflow automation, and ways to make complex technology easier to understand.</p></div>
           <div className="project-list">{portfolio.projects.map((project) => (
-            <article className={`project-card ${project.tone}`} key={project.number}>
-              <div className="project-visual"><div className="visual-grid" /><div className="project-mark">{project.mark}</div><span className="project-number">/{project.number}</span><span className="visual-stamp">{project.status}</span></div>
-              <div className="project-info"><div className="project-category">{project.category}</div><h3>{project.name}</h3>{project.period && <div className="project-byline">{project.period}<span> · </span>{project.credits}</div>}<p>{project.description}</p><a href={project.href} className="project-link" target="_blank" rel="noreferrer">View project <Arrow diagonal /></a></div>
-            </article>
+            <Reveal key={project.number}>
+              <article className={`project-card ${project.tone}`}>
+                <div className="project-visual"><div className="visual-grid" /><ProjectArtwork name={project.name} /><span className="project-number">/{project.number}</span><span className="visual-stamp">{project.status}</span></div>
+                <div className="project-info"><div className="project-category">{project.category}</div><h3>{project.name}</h3>{project.period && <div className="project-byline">{project.period}<span> · </span>{project.credits}</div>}<p>{project.description}</p><a href={project.href} className="project-link" target="_blank" rel="noreferrer">View project <Arrow diagonal /></a></div>
+              </article>
+            </Reveal>
           ))}</div>
         </section>
 
         <section className="toolbox section" id="tools">
           <div className="section-heading"><div><div className="eyebrow">TOOLS & TECHNOLOGIES <span className="heading-rule" /></div><h2>A practical toolkit.</h2></div><p>Languages, frameworks, databases, and development tools I use across my projects.</p></div>
-          <Toolbox />
+          <Reveal><Toolbox /></Reveal>
         </section>
 
         <section className="about section" id="about">
@@ -57,10 +64,12 @@ export default function Home() {
         <section className="experience section" id="experience">
           <div className="section-heading"><div><div className="eyebrow">EXPERIENCE & LEADERSHIP <span className="heading-rule" /></div><h2>Learning by doing.</h2></div><p>Technical, communication, coordination, and tutoring roles across university and community settings.</p></div>
           <div className="experience-grid">{portfolio.experience.map((item, index) => (
-            <article className="experience-card" key={item.role}>
-              <div className="experience-top"><span className="experience-index">{String(index + 1).padStart(2, "0")}</span><span className="experience-period">{item.period}</span></div>
-              <h3>{item.role}</h3><div className="experience-org">{item.organization}</div><p>{item.details}</p><div className="experience-location">{item.location}</div>
-            </article>
+            <Reveal key={item.role}>
+              <article className="experience-card">
+                <div className="experience-top"><span className="experience-index">{String(index + 1).padStart(2, "0")}</span><span className="experience-period">{item.period}</span></div>
+                <h3>{item.role}</h3><div className="experience-org">{item.organization}</div><p>{item.details}</p><div className="experience-location">{item.location}</div>
+              </article>
+            </Reveal>
           ))}</div>
         </section>
 
@@ -81,5 +90,6 @@ export default function Home() {
         <footer className="footer"><a className="wordmark" href="#home">{initials}<span>.</span></a><span>{portfolio.location} · Designed with curiosity</span><SocialLinks /><span className="footer-year">© 2026</span></footer>
       </div>
     </main>
+    </>
   );
 }
