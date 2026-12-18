@@ -5,7 +5,8 @@ import { MagneticLink } from "@/components/MagneticLink";
 import { SocialLinks, Toolbox } from "@/components/Toolbox";
 import { ProjectArtwork } from "@/components/ProjectArtwork";
 import { Reveal } from "@/components/Reveal";
-import { VaultIntro } from "@/components/VaultIntro";
+import { AmbientScene } from "@/components/AmbientScene";
+import { ProjectsScene } from "@/components/ProjectsScene";
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true" className="arrow">{diagonal ? "↗" : "→"}</span>;
@@ -16,7 +17,7 @@ export default function Home() {
 
   return (
     <>
-    <VaultIntro />
+    <AmbientScene />
     <main>
       <div className="page-shell">
         <header className="topbar">
@@ -41,14 +42,14 @@ export default function Home() {
 
         <section className="work section" id="work">
           <div className="section-heading"><div><div className="eyebrow">SELECTED WORK <span className="heading-rule" /></div><h2>Products, systems, and ideas.</h2></div><p>Projects exploring AI, creator tools, workflow automation, and ways to make complex technology easier to understand.</p></div>
-          <div className="project-list">{portfolio.projects.map((project) => (
+          <ProjectsScene><div className="project-list">{portfolio.projects.map((project) => (
             <Reveal key={project.number}>
               <article className={`project-card ${project.tone}`}>
                 <div className="project-visual"><div className="visual-grid" /><ProjectArtwork name={project.name} /><span className="project-number">/{project.number}</span><span className="visual-stamp">{project.status}</span></div>
                 <div className="project-info"><div className="project-category">{project.category}</div><h3>{project.name}</h3>{project.period && <div className="project-byline">{project.period}<span> · </span>{project.credits}</div>}<p>{project.description}</p><a href={project.href} className="project-link" target="_blank" rel="noreferrer">View project <Arrow diagonal /></a></div>
               </article>
             </Reveal>
-          ))}</div>
+          ))}</div></ProjectsScene>
         </section>
 
         <section className="toolbox section" id="tools">
