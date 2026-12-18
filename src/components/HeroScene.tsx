@@ -49,10 +49,20 @@ export function HeroScene() {
     const sculpture = new THREE.Group();
     scene.add(sculpture);
     const body = new THREE.Mesh(
-      new THREE.TorusKnotGeometry(0.88, 0.215, 200, 32, 2, 3),
-      new THREE.MeshPhysicalMaterial({ color: 0x43536a, metalness: 0.82, roughness: 0.22, clearcoat: 0.9, clearcoatRoughness: 0.18 }),
+      new THREE.DodecahedronGeometry(0.82, 1),
+      new THREE.MeshPhysicalMaterial({ color: 0x9d2937, metalness: 0.34, roughness: 0.27, clearcoat: 1, clearcoatRoughness: 0.15, emissive: 0x370b15, emissiveIntensity: 0.25 }),
     );
     sculpture.add(body);
+
+    const cageShape = new THREE.IcosahedronGeometry(1.2, 1);
+    const cageEdges = new THREE.EdgesGeometry(cageShape);
+    cageShape.dispose();
+    const cage = new THREE.LineSegments(
+      cageEdges,
+      new THREE.LineBasicMaterial({ color: 0xe4bd69, transparent: true, opacity: 0.74 }),
+    );
+    cage.rotation.set(0.34, -0.2, 0.12);
+    sculpture.add(cage);
 
     const orbitOne = new THREE.Mesh(
       new THREE.TorusGeometry(1.48, 0.012, 8, 220),
@@ -62,15 +72,15 @@ export function HeroScene() {
     sculpture.add(orbitOne);
 
     const orbitTwo = new THREE.Mesh(
-      new THREE.TorusGeometry(1.27, 0.009, 8, 220),
-      new THREE.MeshStandardMaterial({ color: 0x607993, metalness: 0.7, roughness: 0.38 }),
+      new THREE.TorusGeometry(1.27, 0.014, 8, 220),
+      new THREE.MeshStandardMaterial({ color: 0xd6534b, metalness: 0.38, roughness: 0.28, emissive: 0x48111a, emissiveIntensity: 0.2 }),
     );
     orbitTwo.rotation.set(1.34, -0.48, 0.56);
     sculpture.add(orbitTwo);
 
     const core = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.25, 4),
-      new THREE.MeshPhysicalMaterial({ color: 0xd6534b, metalness: 0.32, roughness: 0.18, clearcoat: 1, emissive: 0x5b1b23, emissiveIntensity: 0.38 }),
+      new THREE.SphereGeometry(0.19, 32, 32),
+      new THREE.MeshPhysicalMaterial({ color: 0xf0c766, metalness: 0.24, roughness: 0.16, clearcoat: 1, emissive: 0x9c5619, emissiveIntensity: 0.5 }),
     );
     sculpture.add(core);
 
@@ -107,6 +117,8 @@ export function HeroScene() {
 
     const paint = (t: number, px: number, py: number) => {
       sculpture.rotation.set(Math.sin(t * 0.21) * 0.075 + py * 0.14, t * 0.12 + px * 0.2, Math.sin(t * 0.16) * 0.045);
+      body.rotation.set(Math.sin(t * 0.34) * 0.1, -t * 0.2, Math.cos(t * 0.28) * 0.08);
+      cage.rotation.set(0.34 + Math.sin(t * 0.16) * 0.08, -0.2 - t * 0.14, 0.12 + t * 0.08);
       orbitOne.rotation.z = -0.38 + t * 0.055;
       orbitTwo.rotation.y = -0.48 + t * 0.04;
       satelliteTrack.rotation.set(0.35 + Math.sin(t * 0.18) * 0.06, 0.24, t * 0.22);
@@ -151,7 +163,7 @@ export function HeroScene() {
       canvas.removeEventListener("pointerleave", onPointerLeave);
       motionQuery.removeEventListener("change", onMotionPreference);
       sculpture.traverse((object) => {
-        if (object instanceof THREE.Mesh) {
+        if (object instanceof THREE.Mesh || object instanceof THREE.Line) {
           object.geometry.dispose();
           const materials = Array.isArray(object.material) ? object.material : [object.material];
           materials.forEach((material) => material.dispose());

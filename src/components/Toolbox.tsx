@@ -12,6 +12,8 @@ import {
   siGithub,
   siLinux,
   siInstagram,
+  siAnthropic,
+  siGoogle,
 } from "simple-icons";
 import { portfolio } from "@/data/portfolio";
 
@@ -54,6 +56,35 @@ export function SocialLinks() {
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={icon.path} /></svg>
         </a>
       ))}
+    </div>
+  );
+}
+
+function AwardIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="9" r="6" stroke="currentColor" strokeWidth="1.7" />
+      <path d="m8.4 14-1.1 7 4.7-2.5 4.7 2.5-1.1-7M9.7 9.2l1.5 1.5 3.2-3.3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function Certifications() {
+  return (
+    <div className="certification-list">
+      {portfolio.certifications.map((certification) => {
+        const [name, issuer = "Certificate"] = certification.split(" · ");
+        const issuerIcon = issuer === "Google" ? siGoogle : issuer === "Anthropic" ? siAnthropic : null;
+        return (
+          <article className="certification-card" key={certification}>
+            <span className={`certification-icon ${issuer.toLowerCase()}`} aria-hidden="true">
+              {issuerIcon ? <svg viewBox="0 0 24 24" fill="currentColor"><path d={issuerIcon.path} /></svg> : <AwardIcon />}
+            </span>
+            <span className="certification-copy"><strong>{name}</strong><small>{issuer}</small></span>
+            <span className="certification-check" aria-hidden="true">✳</span>
+          </article>
+        );
+      })}
     </div>
   );
 }

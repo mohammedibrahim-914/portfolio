@@ -254,8 +254,19 @@ body { font-size: 16px; }
 .education-school span { color: var(--signal-bright); }
 .education-card p { color: var(--text-secondary); font-size: 13px; line-height: 1.8; }
 .certifications { margin-top: 44px; }
-.certification-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-.certification-list span { padding: 10px 13px; border: 1px solid var(--border-subtle); border-radius: var(--r-pill); color: var(--text-secondary); background: var(--bg-card); font-size: 11px; }
+.certification-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 12px; margin-top: 16px; }
+.certification-card { min-height: 78px; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--border-subtle); border-radius: var(--r-panel); color: var(--text-secondary); background: linear-gradient(140deg,rgba(255,255,255,.025),transparent 70%),var(--bg-card); transition: transform .3s cubic-bezier(.2,.8,.2,1),border-color .25s,background .25s; }
+.certification-card:hover { transform: translateY(-4px); border-color: rgba(239,90,84,.48); background: linear-gradient(140deg,rgba(189,48,57,.12),transparent 80%),var(--bg-card); }
+.certification-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border: 1px solid rgba(228,189,105,.26); border-radius: 13px; color: var(--accent-gold); background: rgba(228,189,105,.07); transition: transform .35s cubic-bezier(.2,.8,.2,1),color .25s,border-color .25s; }
+.certification-icon svg { display: block; width: 22px; height: 22px; }
+.certification-icon.google { color: #e9c975; border-color: rgba(228,189,105,.27); }
+.certification-icon.anthropic { color: #f08074; border-color: rgba(239,90,84,.25); background: rgba(189,48,57,.08); }
+.certification-card:hover .certification-icon { transform: rotate(-8deg) scale(1.08); border-color: currentColor; }
+.certification-copy { display: grid; gap: 5px; min-width: 0; }
+.certification-copy strong { color: var(--text-primary); font-size: 12px; font-weight: 600; line-height: 1.45; }
+.certification-copy small { color: var(--text-muted); font: 9px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.certification-check { margin-left: auto; color: var(--signal-bright); font-size: 14px; opacity: .56; transition: transform .3s,opacity .3s; }
+.certification-card:hover .certification-check { transform: rotate(45deg) scale(1.18); opacity: 1; }
 .contact > p { font-size: 15px; }
 .footer > span { font-size: 11px; }
 .social-links a { width: 34px; height: 34px; }
@@ -379,6 +390,19 @@ main { position: relative; z-index: 1; }
 .tool-card:hover { border-color: rgba(239,90,84,.58); }
 .project-card:nth-child(odd) .project-category { color: #e77b72; }
 .project-card:nth-child(even) .project-category { color: var(--accent-gold); }
+
+/* First-load motion with a short stagger across hero content */
+.hero-copy > .eyebrow { animation: rise-in .72s .06s both; }
+.hero-copy > h1 { animation: rise-in .82s .14s both; }
+.hero-copy > .hero-intro { animation: rise-in .8s .25s both; }
+.hero-copy > .hero-actions { animation: rise-in .8s .36s both; }
+.hero-copy > .hero-meta { animation: rise-in .8s .47s both; }
+.hero-scene { animation: scene-in 1s .12s both; }
+.education-grid > .reveal { min-width: 0; }
+.contact { animation: contact-glow 8s ease-in-out infinite alternate; }
+@keyframes rise-in { from { opacity: 0; transform: translate3d(0,18px,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
+@keyframes scene-in { from { opacity: 0; transform: translate3d(0,12px,0) scale(.975); } to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
+@keyframes contact-glow { from { box-shadow: inset 0 0 0 rgba(189,48,57,0); } to { box-shadow: inset 0 0 80px rgba(189,48,57,.1); } }
 
 @media (prefers-reduced-motion: reduce) {
   .site-atmosphere { opacity: .18; }

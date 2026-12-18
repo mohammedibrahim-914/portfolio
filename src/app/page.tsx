@@ -2,7 +2,7 @@ import Image from "next/image";
 import { portfolio } from "@/data/portfolio";
 import { HeroScene } from "@/components/HeroScene";
 import { MagneticLink } from "@/components/MagneticLink";
-import { SocialLinks, Toolbox } from "@/components/Toolbox";
+import { Certifications, SocialLinks, Toolbox } from "@/components/Toolbox";
 import { ProjectArtwork } from "@/components/ProjectArtwork";
 import { Reveal } from "@/components/Reveal";
 import { AmbientScene } from "@/components/AmbientScene";
@@ -75,15 +75,15 @@ export default function Home() {
         </section>
 
         <section className="research section" id="research">
-          <div className="research-heading"><div className="eyebrow">RESEARCH <span className="heading-rule" /></div><div className="research-card"><div className="research-status"><span className="status-dot" /> {portfolio.research.status}</div><h2>{portfolio.research.title}</h2><p>{portfolio.research.details}</p><div className="research-meta"><span>{portfolio.research.venue}</span><span>{portfolio.research.date}</span><span>MANUSCRIPT {portfolio.research.manuscript}</span></div></div></div>
+          <div className="research-heading"><div className="eyebrow">RESEARCH <span className="heading-rule" /></div><Reveal><div className="research-card"><div className="research-status"><span className="status-dot" /> {portfolio.research.status}</div><h2>{portfolio.research.title}</h2><p>{portfolio.research.details}</p><div className="research-meta"><span>{portfolio.research.venue}</span><span>{portfolio.research.date}</span><span>MANUSCRIPT {portfolio.research.manuscript}</span></div></div></Reveal></div>
         </section>
 
         <section className="education section" id="education">
           <div className="section-heading"><div><div className="eyebrow">EDUCATION <span className="heading-rule" /></div><h2>Building the foundations.</h2></div><p>Computer Engineering studies supported by coursework in AI, data, security, and software design.</p></div>
           <div className="education-grid">{portfolio.education.map((item) => (
-            <article className="education-card" key={item.institution}><div className="education-period">{item.period}</div><h3>{item.degree}</h3><div className="education-school">{item.institution} <span>·</span> {item.location}</div><p>{item.details}</p></article>
+            <Reveal key={item.institution}><article className="education-card"><div className="education-period">{item.period}</div><h3>{item.degree}</h3><div className="education-school">{item.institution} <span>·</span> {item.location}</div><p>{item.details}</p></article></Reveal>
           ))}</div>
-          <div className="certifications"><div className="eyebrow">CERTIFICATIONS</div><div className="certification-list">{portfolio.certifications.map((certification) => <span key={certification}>{certification}</span>)}</div></div>
+          <div className="certifications"><div className="eyebrow">CERTIFICATIONS</div><Reveal><Certifications /></Reveal></div>
         </section>
 
         <section className="contact" id="contact"><div className="contact-spark">✳</div><div className="eyebrow">HAVE SOMETHING IN MIND?</div><h2>Let&apos;s make<br />something <span>matter.</span></h2><p>I&apos;m always glad to hear about interesting projects, collaborations, and good questions.</p><MagneticLink className="button button-light" href={`mailto:${portfolio.email}`}>Email me <Arrow diagonal /></MagneticLink></section>
