@@ -15,7 +15,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Personalize
 
-Edit `src/data/portfolio.ts` to update the role, introduction, About copy, project summaries, dates, experience, education, certifications, research, tools, and social links. The sketch portrait is `public/mohammed-ibrahim-sketch.jpg`; the original photo is also kept at `public/mohammed-ibrahim.jpg`. Replace `metadataBase` in `src/app/layout.tsx` with the final site domain before launch.
+Edit `src/data/portfolio.ts` to update the role, introduction, About copy, project summaries, dates, experience, education, certifications, research, tools, and social links. The About portrait uses `public/mohammed-ibrahim.jpg` with a one-time animated, strand-by-strand reveal; `public/mohammed-ibrahim-sketch.jpg` is available as an alternate. Replace `metadataBase` in `src/app/layout.tsx` with the final site domain before launch.
 
 ## Production build
 

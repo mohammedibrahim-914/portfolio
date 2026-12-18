@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { portfolio } from "@/data/portfolio";
 import { HeroScene } from "@/components/HeroScene";
 import { MagneticLink } from "@/components/MagneticLink";
@@ -7,21 +6,20 @@ import { ProjectArtwork } from "@/components/ProjectArtwork";
 import { Reveal } from "@/components/Reveal";
 import { AmbientScene } from "@/components/AmbientScene";
 import { ProjectsScene } from "@/components/ProjectsScene";
+import { GenerativePortrait } from "@/components/GenerativePortrait";
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true" className="arrow">{diagonal ? "↗" : "→"}</span>;
 }
 
 export default function Home() {
-  const initials = portfolio.name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase();
-
   return (
     <>
     <AmbientScene />
     <main>
       <div className="page-shell">
         <header className="topbar">
-          <a className="wordmark" href="#home" aria-label="Home">{initials}<span>.</span></a>
+          <a className="wordmark" href="#home" aria-label="Mohammed Ibrahim, home">MOHAMMED IBRAHIM</a>
           <nav aria-label="Main navigation">
             <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a>
           </nav>
@@ -58,7 +56,7 @@ export default function Home() {
         </section>
 
         <section className="about section" id="about">
-          <figure className="about-portrait"><Image src="/mohammed-ibrahim-sketch.jpg" alt="Graphite sketch portrait of Mohammed Ibrahim" fill priority sizes="(max-width: 700px) 82vw, 360px" /></figure>
+          <GenerativePortrait />
           <div className="about-copy"><div className="eyebrow">ABOUT MOHAMMED <span className="heading-rule" /></div><h2>Curious by nature.<br /><span>Builder by practice.</span></h2>{portfolio.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<div className="principles">{portfolio.principles.map((principle, index) => <span key={principle}>{String(index + 1).padStart(2, "0")} / {principle}</span>)}</div></div>
         </section>
 
@@ -95,9 +93,9 @@ export default function Home() {
           <div className="certifications"><div className="eyebrow">CERTIFICATIONS</div><Reveal><Certifications /></Reveal></div>
         </section>
 
-        <section className="contact" id="contact"><div className="contact-spark">✳</div><div className="eyebrow">HAVE SOMETHING IN MIND?</div><h2>Let&apos;s make<br />something <span>matter.</span></h2><p>I&apos;m always glad to hear about interesting projects, collaborations, and good questions.</p><MagneticLink className="button button-light" href={`mailto:${portfolio.email}`}>Email me <Arrow diagonal /></MagneticLink></section>
+        <section className="contact" id="contact"><div className="contact-spark">✳</div><div className="eyebrow">START A CONVERSATION</div><h2>Have a project<br />in mind? <span>Let&apos;s talk.</span></h2><p>I&apos;m open to thoughtful collaborations, product ideas, and conversations about AI and software. If you have something worth building, I&apos;d be glad to hear about it.</p><MagneticLink className="button button-light" href={`mailto:${portfolio.email}`}>Email Mohammed <Arrow diagonal /></MagneticLink></section>
 
-        <footer className="footer"><a className="wordmark" href="#home">{initials}<span>.</span></a><span>{portfolio.location} · Designed with curiosity</span><SocialLinks /><span className="footer-year">© 2026</span></footer>
+        <footer className="footer"><a className="wordmark" href="#home">MOHAMMED IBRAHIM</a><span>{portfolio.location} · Designed with curiosity</span><SocialLinks /><span className="footer-year">© 2026</span></footer>
       </div>
     </main>
     </>
