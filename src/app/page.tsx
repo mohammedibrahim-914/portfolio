@@ -32,7 +32,7 @@ export default function Home() {
           <div className="hero-copy">
             <div className="eyebrow"><span className="status-dot" /> {portfolio.role}</div>
             <h1>{portfolio.headline[0]}<br /><span className="highlight">{portfolio.headline[1]}</span></h1>
-            <p className="hero-intro">I&apos;m <strong>{portfolio.name}</strong>. {portfolio.intro}</p>
+            <p className="hero-intro">{portfolio.intro}</p>
             <div className="hero-actions"><MagneticLink className="button button-dark" href="#work">Explore my work <Arrow /></MagneticLink><a className="text-link" href="#about">About me <Arrow diagonal /></a></div>
             <div className="hero-meta"><span>{portfolio.location.toUpperCase()}</span><i /><span>EXPECTED GRADUATION · 2028</span></div>
           </div>
@@ -58,7 +58,7 @@ export default function Home() {
         </section>
 
         <section className="about section" id="about">
-          <figure className="about-portrait"><Image src="/mohammed-ibrahim.jpg" alt="Portrait of Mohammed Ibrahim" fill priority sizes="(max-width: 700px) 82vw, 360px" /></figure>
+          <figure className="about-portrait"><Image src="/mohammed-ibrahim-sketch.jpg" alt="Graphite sketch portrait of Mohammed Ibrahim" fill priority sizes="(max-width: 700px) 82vw, 360px" /></figure>
           <div className="about-copy"><div className="eyebrow">ABOUT MOHAMMED <span className="heading-rule" /></div><h2>Curious by nature.<br /><span>Builder by practice.</span></h2>{portfolio.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<div className="principles">{portfolio.principles.map((principle, index) => <span key={principle}>{String(index + 1).padStart(2, "0")} / {principle}</span>)}</div></div>
         </section>
 
@@ -68,7 +68,16 @@ export default function Home() {
             <Reveal key={item.role}>
               <article className="experience-card">
                 <div className="experience-top"><span className="experience-index">{String(index + 1).padStart(2, "0")}</span><span className="experience-period">{item.period}</span></div>
-                <h3>{item.role}</h3><div className="experience-org">{item.organization}</div><p>{item.details}</p><div className="experience-location">{item.location}</div>
+                <h3>{item.role}</h3>
+                <div className="experience-org">
+                  {item.affiliations.map((affiliation) => (
+                    <span className="experience-affiliation" key={affiliation.name}>
+                      <span className={`organization-logo ${affiliation.style}`} aria-hidden="true">{affiliation.mark}</span>
+                      <span>{affiliation.name}</span>
+                    </span>
+                  ))}
+                </div>
+                <p>{item.details}</p><div className="experience-location">{item.location}</div>
               </article>
             </Reveal>
           ))}</div>

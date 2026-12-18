@@ -3,12 +3,13 @@ export const portfolio = {
   role: "COMPUTER ENGINEERING STUDENT · AI SOFTWARE BUILDER",
   headline: ["I build useful", "software for people."],
   intro:
-    "I study Computer Engineering at Presidency University and build full-stack applications, workflow systems, and AI-assisted software prototypes.",
+    "I’m Mohammed Ibrahim, a Computer Engineering student and AI-focused software builder at Presidency University. I create full-stack products, workflow systems, and practical AI prototypes that turn complex ideas into useful tools.",
   location: "Bengaluru, India",
   about: [
-    "I’m a Computer Engineering student at Presidency University in Bengaluru, working toward a B.E. in Computer Science Engineering with an expected graduation in November 2028. I’m also an AI software builder focused on full-stack development.",
-    "My projects range from an AI-powered cafeteria prototype and creator-management platform to workflow automation, blockchain learning tools, and supply-chain verification research. I enjoy translating technical ideas into usable products, connecting the interface to reliable APIs and data systems, and making the underlying mechanics easier to understand.",
-    "I’ve taken on technical and communication leadership at university as a Technical Lead with Under25 and Marketing & PR Lead with the Society of Women Engineers. Earlier, I worked as a peer tutor in Oman, helping learners build digital literacy, English communication, and practical technology skills. Those roles strengthened how I coordinate, teach, and bring people along while building.",
+    "I’m pursuing a B.E. in Computer Science Engineering at Presidency University in Bengaluru, with an expected graduation in November 2028. My focus is full-stack development and AI-native software: building applications, workflow systems, and prototypes that make complex ideas clear and useful.",
+    "My work spans an AI-assisted cafeteria prototype, a creator-management platform, workflow automation, blockchain learning tools, and research into supply-chain verification. I enjoy taking a concept from its underlying logic through to a considered interface, connecting dependable APIs and data systems with experiences people can use confidently.",
+    "My university roles have developed the communication and coordination skills that complement my technical work. As Technical Lead for Under25, I help plan event technology and coordinate on-the-day operations. As Marketing and PR Lead for the Society of Women Engineers, I contribute to outreach, content, and communications; as a Student Placement Coordinator, I help connect students with university information. I’ve also supported sponsorship, stall management, and event logistics for Invincia.",
+    "Earlier, I was a peer tutor at Anjiz Center in Oman, supporting digital literacy and English conversation. That experience, along with my campus roles, strengthened my ability to explain ideas clearly, work with people across different backgrounds, and keep projects moving through thoughtful coordination.",
   ],
   principles: ["Stay curious", "Make it useful", "Care about the details"],
   projects: [
@@ -86,6 +87,10 @@ export const portfolio = {
     {
       role: "Marketing and PR Lead",
       organization: "Society of Women Engineers · Presidency University",
+      affiliations: [
+        { name: "Society of Women Engineers", mark: "SWE", style: "swe" },
+        { name: "Presidency University", mark: "PU", style: "presidency" },
+      ],
       location: "Bengaluru, India",
       period: "Nov 2026 – Present",
       details: "Lead society visibility, student outreach, content planning, and event communications across the university community.",
@@ -93,6 +98,10 @@ export const portfolio = {
     {
       role: "Technical Lead",
       organization: "Under25 · Presidency University",
+      affiliations: [
+        { name: "Under25", mark: "U25", style: "under25" },
+        { name: "Presidency University", mark: "PU", style: "presidency" },
+      ],
       location: "Bengaluru, India",
       period: "Aug 2026 – Present",
       details: "Coordinate technical planning, event-day console operations, troubleshooting, and technical requirements with organizing teams.",
@@ -100,6 +109,9 @@ export const portfolio = {
     {
       role: "Student Placement Coordinator",
       organization: "Presidency University",
+      affiliations: [
+        { name: "Presidency University", mark: "PU", style: "presidency" },
+      ],
       location: "Bengaluru, India",
       period: "Aug 2026 – Present",
       details: "Coordinate placement-related communication and information sharing between students and university stakeholders.",
@@ -107,6 +119,10 @@ export const portfolio = {
     {
       role: "Core Committee · Sponsorship and Stall Management",
       organization: "Invincia · Presidency University",
+      affiliations: [
+        { name: "Invincia", mark: "IV", style: "invincia" },
+        { name: "Presidency University", mark: "PU", style: "presidency" },
+      ],
       location: "Bengaluru, India",
       period: "Mar 2026 – Apr 2026",
       details: "Contributed to sponsorship coordination, stall management, and event logistics for the university festival.",
@@ -114,6 +130,10 @@ export const portfolio = {
     {
       role: "Peer Tutor · Digital Literacy and English Conversation",
       organization: "Anjiz Center · University of Nizwa",
+      affiliations: [
+        { name: "Anjiz Center", mark: "AN", style: "anjiz" },
+        { name: "University of Nizwa", mark: "UN", style: "nizwa" },
+      ],
       location: "Nizwa, Oman",
       period: "Sep 2023 – Jun 2024",
       details: "Supported learners with digital literacy, English communication, and practical technology skills. Recognized as Peer Tutor of the Month in January 2024.",
