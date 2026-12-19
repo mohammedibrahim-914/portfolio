@@ -9,7 +9,6 @@ export function GenerativePortrait() {
   const frameRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [phase, setPhase] = useState<PortraitPhase>("idle");
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -30,6 +29,8 @@ export function GenerativePortrait() {
     let ratio = 1;
     let nextRow = 0;
     let rowStep = 2;
+    let meshStep = 8;
+    let previousMeshRow: Float32Array | null = null;
     let imagePixels: ImageData | null = null;
 
     const preparePortrait = () => {
@@ -48,6 +49,9 @@ export function GenerativePortrait() {
       samplerContext.drawImage(source, cropLeft, cropTop, cropWidth, cropHeight, 0, 0, sampler.width, sampler.height);
       imagePixels = samplerContext.getImageData(0, 0, sampler.width, sampler.height);
       rowStep = Math.max(2, Math.round(height / 220));
+      meshStep = Math.max(7, Math.round(width / 42));
+      previousMeshRow = new Float32Array(Math.ceil(width / meshStep) + 1);
+      previousMeshRow.fill(255);
       return true;
     };
 
@@ -63,8 +67,8 @@ export function GenerativePortrait() {
       context.fillRect(0, 0, width, height);
     };
 
-    const drawGoldStrands = () => {
-      if (!imagePixels) return;
+    const drawBiometricMesh = () => {
+      if (!imagePixels || !previousMeshRow) return;
       const pixels = imagePixels.data;
       const pixelWidth = imagePixels.width;
       const y = nextRow;
@@ -98,20 +102,38 @@ export function GenerativePortrait() {
         if (x - start > 1) {
           const averageLight = brightnessTotal / Math.max(1, samples);
           context.globalAlpha = 0.45 + (1 - averageLight / 232) * 0.5;
-          context.strokeStyle = "#e8c66a";
+          context.strokeStyle = "#57dcff";
           context.beginPath();
           context.moveTo(start, y + 0.5);
           context.lineTo(x, y + 0.5);
           context.stroke();
         }
       }
+
+      context.beginPath();
+      context.lineWidth = 0.45;
+      for (let meshIndex = 0, meshX = 0; meshX < width; meshIndex += 1, meshX += meshStep) {
+        const sampleX = Math.min(pixelWidth - 1, Math.floor(meshX));
+        const offset = (pixelY * pixelWidth + sampleX) * 4;
+        const luminance = pixels[offset] * 0.2126 + pixels[offset + 1] * 0.7152 + pixels[offset + 2] * 0.0722;
+        if (luminance <= 232 && previousMeshRow[meshIndex] <= 232) {
+          context.moveTo(meshX, y - rowStep / 2);
+          context.lineTo(meshX, y + rowStep / 2);
+        }
+        if (luminance < 150 && meshIndex % 3 === 0 && Math.round(y / rowStep) % 4 === 0) {
+          context.fillStyle = "rgba(143,239,255,.78)";
+          context.fillRect(meshX - 0.7, y - 0.7, 1.4, 1.4);
+        }
+        previousMeshRow[meshIndex] = luminance;
+      }
+      context.globalAlpha = 0.52;
+      context.strokeStyle = "#57dcff";
+      context.stroke();
       context.globalAlpha = 1;
       nextRow += rowStep;
-      setProgress(Math.min(99, Math.round((nextRow / height) * 100)));
 
-      if (nextRow < height) frameId = requestAnimationFrame(drawGoldStrands);
+      if (nextRow < height) frameId = requestAnimationFrame(drawBiometricMesh);
       else {
-        setProgress(100);
         resolveTimer = window.setTimeout(() => {
           setPhase("resolving");
           finishTimer = window.setTimeout(() => setPhase("complete"), 850);
@@ -128,7 +150,7 @@ export function GenerativePortrait() {
         return;
       }
       setPhase("drawing");
-      frameId = requestAnimationFrame(drawGoldStrands);
+      frameId = requestAnimationFrame(drawBiometricMesh);
     };
 
     const observer = new IntersectionObserver(([entry]) => {
@@ -156,11 +178,7 @@ export function GenerativePortrait() {
     <figure ref={frameRef} className={`about-portrait portrait-generator phase-${phase}`}>
       <Image src="/mohammed-ibrahim.jpg" alt="Portrait photograph of Mohammed Ibrahim" fill priority sizes="(max-width: 700px) 82vw, 360px" />
       <canvas className="portrait-generation-canvas" ref={canvasRef} aria-hidden="true" />
-      <figcaption className="portrait-render-status" aria-live="polite" aria-atomic="true">
-        <span className="render-status-light" />
-        <span>{phase === "resolving" ? "RESOLVING PORTRAIT" : "SKETCHING IN GOLD"}</span>
-        <b>{String(progress).padStart(2, "0")}%</b>
-      </figcaption>
+      <span className="portrait-scan-overlay" aria-hidden="true" />
     </figure>
   );
 }
