@@ -3,12 +3,12 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+type PortraitPhase = "idle" | "drawing" | "resolving" | "complete";
 
 export function GenerativePortrait() {
   const frameRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [rendering, setRendering] = useState(false);
+  const [phase, setPhase] = useState<PortraitPhase>("idle");
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -23,14 +23,35 @@ export function GenerativePortrait() {
     source.src = "/mohammed-ibrahim.jpg";
     let started = false;
     let frameId = 0;
-    let lastProgressUpdate = 0;
-    let finishedTimer = 0;
-    let startTime = 0;
+    let resolveTimer = 0;
+    let finishTimer = 0;
     let width = 0;
     let height = 0;
     let ratio = 1;
+    let nextRow = 0;
+    let rowStep = 2;
+    let imagePixels: ImageData | null = null;
 
-    const resizeCanvas = () => {
+    const preparePortrait = () => {
+      const sourceWidth = source.naturalWidth;
+      const sourceHeight = source.naturalHeight;
+      const scale = Math.max(width / sourceWidth, height / sourceHeight);
+      const cropWidth = width / scale;
+      const cropHeight = height / scale;
+      const cropLeft = (sourceWidth - cropWidth) / 2;
+      const cropTop = 0;
+      const sampler = document.createElement("canvas");
+      sampler.width = Math.max(1, Math.ceil(width));
+      sampler.height = Math.max(1, Math.ceil(height));
+      const samplerContext = sampler.getContext("2d", { willReadFrequently: true });
+      if (!samplerContext) return false;
+      samplerContext.drawImage(source, cropLeft, cropTop, cropWidth, cropHeight, 0, 0, sampler.width, sampler.height);
+      imagePixels = samplerContext.getImageData(0, 0, sampler.width, sampler.height);
+      rowStep = Math.max(2, Math.round(height / 220));
+      return true;
+    };
+
+    const sizeCanvas = () => {
       const bounds = frame.getBoundingClientRect();
       width = bounds.width;
       height = bounds.height;
@@ -38,83 +59,85 @@ export function GenerativePortrait() {
       canvas.width = Math.max(1, Math.round(width * ratio));
       canvas.height = Math.max(1, Math.round(height * ratio));
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    };
-
-    const draw = (now: number) => {
-      const duration = 3000;
-      const amount = clamp((now - startTime) / duration);
-      const strands = 164;
-      const strandHeight = height / strands;
-      const scale = Math.max(width / source.naturalWidth, height / source.naturalHeight);
-      const sourceWidth = width / scale;
-      const sourceHeight = height / scale;
-      const sourceLeft = (source.naturalWidth - sourceWidth) / 2;
-
-      context.clearRect(0, 0, width, height);
       context.fillStyle = "#0a1726";
       context.fillRect(0, 0, width, height);
+    };
 
-      for (let index = 0; index < strands; index += 1) {
-        const beginsAt = (index / strands) * 0.68;
-        const strandProgress = clamp((amount - beginsAt) / 0.32);
-        if (strandProgress <= 0) continue;
+    const drawGoldStrands = () => {
+      if (!imagePixels) return;
+      const pixels = imagePixels.data;
+      const pixelWidth = imagePixels.width;
+      const y = nextRow;
+      const pixelY = Math.min(imagePixels.height - 1, Math.floor(y));
+      let x = 0;
 
-        const y = index * strandHeight;
-        const visibleWidth = width * strandProgress;
-        const reversed = index % 2 === 1;
-        const imageWidth = sourceWidth * strandProgress;
-        const sourceX = reversed ? sourceLeft + sourceWidth - imageWidth : sourceLeft;
-        const destinationX = reversed ? width - visibleWidth : 0;
-        const imageY = (index / strands) * sourceHeight;
-        context.drawImage(source, sourceX, imageY, imageWidth, sourceHeight / strands + 1, destinationX, y, visibleWidth, strandHeight + 1);
+      context.lineWidth = 0.7;
+      context.lineCap = "round";
+      while (x < width) {
+        const sampleX = Math.min(pixelWidth - 1, Math.floor(x));
+        const offset = (pixelY * pixelWidth + sampleX) * 4;
+        const luminance = pixels[offset] * 0.2126 + pixels[offset + 1] * 0.7152 + pixels[offset + 2] * 0.0722;
+        if (luminance > 232) {
+          x += 1.5;
+          continue;
+        }
 
-        if (strandProgress < 1) {
-          const cursorX = reversed ? destinationX : visibleWidth;
-          const glow = context.createLinearGradient(cursorX - 28, y, cursorX + 3, y);
-          glow.addColorStop(0, "rgba(214,83,75,0)");
-          glow.addColorStop(0.68, "rgba(214,83,75,.62)");
-          glow.addColorStop(1, "rgba(244,211,135,.96)");
+        const start = x;
+        let brightnessTotal = 0;
+        let samples = 0;
+        while (x < width) {
+          const currentX = Math.min(pixelWidth - 1, Math.floor(x));
+          const currentOffset = (pixelY * pixelWidth + currentX) * 4;
+          const currentLuminance = pixels[currentOffset] * 0.2126 + pixels[currentOffset + 1] * 0.7152 + pixels[currentOffset + 2] * 0.0722;
+          if (currentLuminance > 232) break;
+          brightnessTotal += currentLuminance;
+          samples += 1;
+          x += 1.5;
+        }
+
+        if (x - start > 1) {
+          const averageLight = brightnessTotal / Math.max(1, samples);
+          context.globalAlpha = 0.45 + (1 - averageLight / 232) * 0.5;
+          context.strokeStyle = "#e8c66a";
           context.beginPath();
-          context.moveTo(cursorX - 28, y + strandHeight / 2);
-          context.lineTo(cursorX + 2, y + strandHeight / 2);
-          context.strokeStyle = glow;
-          context.lineWidth = 1.4;
-          context.shadowColor = "rgba(239,90,84,.75)";
-          context.shadowBlur = 9;
+          context.moveTo(start, y + 0.5);
+          context.lineTo(x, y + 0.5);
           context.stroke();
-          context.shadowBlur = 0;
         }
       }
+      context.globalAlpha = 1;
+      nextRow += rowStep;
+      setProgress(Math.min(99, Math.round((nextRow / height) * 100)));
 
-      if (amount < 1) frameId = requestAnimationFrame(draw);
+      if (nextRow < height) frameId = requestAnimationFrame(drawGoldStrands);
       else {
         setProgress(100);
-        finishedTimer = window.setTimeout(() => setRendering(false), 180);
-      }
-
-      if (now - lastProgressUpdate > 70) {
-        lastProgressUpdate = now;
-        setProgress(Math.min(99, Math.floor(amount * 100)));
+        resolveTimer = window.setTimeout(() => {
+          setPhase("resolving");
+          finishTimer = window.setTimeout(() => setPhase("complete"), 850);
+        }, 380);
       }
     };
 
     const begin = () => {
       if (started) return;
       started = true;
-      setRendering(true);
-      resizeCanvas();
-      startTime = performance.now();
-      frameId = requestAnimationFrame(draw);
+      sizeCanvas();
+      if (!preparePortrait()) {
+        setPhase("complete");
+        return;
+      }
+      setPhase("drawing");
+      frameId = requestAnimationFrame(drawGoldStrands);
     };
 
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        observer.disconnect();
-        if (source.complete && source.naturalWidth) begin();
-        else {
-          source.onload = begin;
-          source.onerror = () => observer.disconnect();
-        }
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (source.complete && source.naturalWidth) begin();
+      else {
+        source.onload = begin;
+        source.onerror = () => setPhase("complete");
       }
     }, { threshold: 0.18 });
     observer.observe(frame);
@@ -122,19 +145,20 @@ export function GenerativePortrait() {
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frameId);
-      window.clearTimeout(finishedTimer);
+      window.clearTimeout(resolveTimer);
+      window.clearTimeout(finishTimer);
       source.onload = null;
       source.onerror = null;
     };
   }, []);
 
   return (
-    <figure ref={frameRef} className={`about-portrait portrait-generator ${rendering ? "is-rendering" : ""}`}>
+    <figure ref={frameRef} className={`about-portrait portrait-generator phase-${phase}`}>
       <Image src="/mohammed-ibrahim.jpg" alt="Portrait photograph of Mohammed Ibrahim" fill priority sizes="(max-width: 700px) 82vw, 360px" />
       <canvas className="portrait-generation-canvas" ref={canvasRef} aria-hidden="true" />
       <figcaption className="portrait-render-status" aria-live="polite" aria-atomic="true">
         <span className="render-status-light" />
-        <span>PORTRAIT RENDER</span>
+        <span>{phase === "resolving" ? "RESOLVING PORTRAIT" : "SKETCHING IN GOLD"}</span>
         <b>{String(progress).padStart(2, "0")}%</b>
       </figcaption>
     </figure>

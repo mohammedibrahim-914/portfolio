@@ -444,10 +444,13 @@ main { position: relative; z-index: 1; }
 .portrait-generator { isolation: isolate; background: #0a1726; }
 .portrait-generator img { opacity: 1; }
 .portrait-generation-canvas { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .38s ease; }
-.portrait-generator.is-rendering img { opacity: 0; }
-.portrait-generator.is-rendering .portrait-generation-canvas { opacity: 1; }
+.portrait-generator.phase-drawing img { opacity: 0; }
+.portrait-generator.phase-drawing .portrait-generation-canvas { opacity: 1; }
+.portrait-generator.phase-resolving img { opacity: 1; transition: opacity .85s ease; }
+.portrait-generator.phase-resolving .portrait-generation-canvas { opacity: 0; transition: opacity .85s ease; }
 .portrait-render-status { position: absolute; z-index: 3; top: 16px; left: 16px; right: 16px; display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid rgba(244,212,139,.28); border-radius: 9px; color: #f2d98e; background: rgba(7,16,28,.74); backdrop-filter: blur(10px); font: 9px var(--font-mono); letter-spacing: .13em; opacity: 0; transform: translateY(-5px); transition: opacity .2s,transform .2s; }
-.portrait-generator.is-rendering .portrait-render-status { opacity: 1; transform: translateY(0); }
+.portrait-generator.phase-drawing .portrait-render-status,
+.portrait-generator.phase-resolving .portrait-render-status { opacity: 1; transform: translateY(0); }
 .portrait-render-status b { margin-left: auto; color: #fff1da; font-weight: 500; }
 .render-status-light { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: #ef5a54; box-shadow: 0 0 12px rgba(239,90,84,.9); animation: render-pulse .85s ease-in-out infinite alternate; }
 .wordmark { color: var(--text-primary); font: 400 22px/1 var(--font-display); letter-spacing: .04em; white-space: nowrap; }
