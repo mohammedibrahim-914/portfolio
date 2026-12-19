@@ -88,8 +88,8 @@ export const portfolio = {
       role: "Marketing and PR Lead",
       organization: "Society of Women Engineers · Presidency University",
       affiliations: [
-        { name: "Society of Women Engineers", mark: "SWE", style: "swe" },
-        { name: "Presidency University", mark: "PU", style: "presidency" },
+        { name: "Society of Women Engineers", mark: "SWE", style: "swe", logo: "/organizations/society-of-women-engineers.png" },
+        { name: "Presidency University", mark: "PU", style: "presidency", logo: "/organizations/presidency-university.png" },
       ],
       location: "Bengaluru, India",
       period: "Nov 2026 – Present",
@@ -99,8 +99,8 @@ export const portfolio = {
       role: "Technical Lead",
       organization: "Under25 · Presidency University",
       affiliations: [
-        { name: "Under25", mark: "U25", style: "under25" },
-        { name: "Presidency University", mark: "PU", style: "presidency" },
+        { name: "Under25", mark: "U25", style: "under25", logo: "/organizations/under25.png" },
+        { name: "Presidency University", mark: "PU", style: "presidency", logo: "/organizations/presidency-university.png" },
       ],
       location: "Bengaluru, India",
       period: "Aug 2026 – Present",
@@ -110,7 +110,7 @@ export const portfolio = {
       role: "Student Placement Coordinator",
       organization: "Presidency University",
       affiliations: [
-        { name: "Presidency University", mark: "PU", style: "presidency" },
+        { name: "Presidency University", mark: "PU", style: "presidency", logo: "/organizations/presidency-university.png" },
       ],
       location: "Bengaluru, India",
       period: "Aug 2026 – Present",
@@ -120,8 +120,8 @@ export const portfolio = {
       role: "Core Committee · Sponsorship and Stall Management",
       organization: "Invincia · Presidency University",
       affiliations: [
-        { name: "Invincia", mark: "IV", style: "invincia" },
-        { name: "Presidency University", mark: "PU", style: "presidency" },
+        { name: "Invincia", mark: "IV", style: "invincia", logo: "/organizations/invincia.png" },
+        { name: "Presidency University", mark: "PU", style: "presidency", logo: "/organizations/presidency-university.png" },
       ],
       location: "Bengaluru, India",
       period: "Mar 2026 – Apr 2026",
@@ -131,8 +131,8 @@ export const portfolio = {
       role: "Peer Tutor · Digital Literacy and English Conversation",
       organization: "Anjiz Center · University of Nizwa",
       affiliations: [
-        { name: "Anjiz Center", mark: "AN", style: "anjiz" },
-        { name: "University of Nizwa", mark: "UN", style: "nizwa" },
+        { name: "Anjiz Center", mark: "AN", style: "anjiz", logo: "" },
+        { name: "University of Nizwa", mark: "UN", style: "nizwa", logo: "" },
       ],
       location: "Nizwa, Oman",
       period: "Sep 2023 – Jun 2024",

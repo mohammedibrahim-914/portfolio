@@ -436,6 +436,11 @@ main { position: relative; z-index: 1; }
 .organization-logo.anjiz { color: #f5d48b; background: linear-gradient(145deg,#233d5c,#142235); border-color: rgba(228,189,105,.38); }
 .organization-logo.nizwa { border-radius: 50%; color: #f5d48b; background: linear-gradient(145deg,#1d426c,#111c31); border-color: rgba(228,189,105,.45); }
 .experience-card:hover .organization-logo { transform: translateY(-2px) rotate(-5deg); filter: saturate(1.14); }
+.organization-logo-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.organization-logo.swe { width: 56px; flex-basis: 56px; border-radius: 8px; background: #fff; border-color: rgba(255,255,255,.6); }
+.organization-logo.under25 { background: #fff; border-color: rgba(255,255,255,.6); }
+.organization-logo.presidency { border-radius: 8px; background: #fff; border-color: rgba(255,255,255,.3); }
+.organization-logo.invincia { border-radius: 8px; background: #fff; border-color: rgba(255,255,255,.5); }
 .experience-card { transition: border-color .28s,transform .35s cubic-bezier(.2,.8,.2,1),background .28s; }
 .experience-card:hover { transform: translateY(-4px); border-color: rgba(239,90,84,.34); background: linear-gradient(135deg,rgba(189,48,57,.06),transparent 55%),var(--bg-card); }
 .about-portrait { background: #eee5d4; }
