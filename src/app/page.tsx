@@ -72,7 +72,7 @@ export default function Home() {
                   {item.affiliations.map((affiliation) => (
                     <span className="experience-affiliation" key={affiliation.name}>
                       <span className={`organization-logo ${affiliation.style}`} aria-hidden="true">
-                        {affiliation.logo ? <Image className="organization-logo-image" src={affiliation.logo} alt="" fill sizes="56px" /> : affiliation.mark}
+                        <Image className="organization-logo-image" src={affiliation.logo} alt="" fill sizes="56px" />
                       </span>
                       <span>{affiliation.name}</span>
                     </span>

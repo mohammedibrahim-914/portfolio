@@ -131,8 +131,8 @@ export const portfolio = {
       role: "Peer Tutor · Digital Literacy and English Conversation",
       organization: "Anjiz Center · University of Nizwa",
       affiliations: [
-        { name: "Anjiz Center", mark: "AN", style: "anjiz", logo: "" },
-        { name: "University of Nizwa", mark: "UN", style: "nizwa", logo: "" },
+        { name: "Anjiz Center", mark: "AN", style: "anjiz", logo: "/organizations/anjiz-center.png" },
+        { name: "University of Nizwa", mark: "UN", style: "nizwa", logo: "/organizations/university-of-nizwa.png" },
       ],
       location: "Nizwa, Oman",
       period: "Sep 2023 – Jun 2024",
