@@ -30,6 +30,9 @@ export function GenerativePortrait() {
     let nextRow = 0;
     let rowStep = 2;
     let meshStep = 8;
+    let portraitCanvas: HTMLCanvasElement | null = null;
+    let photoRows: number[] = [];
+    let photoRowIndex = 0;
     let previousMeshRow: Float32Array | null = null;
     let imagePixels: ImageData | null = null;
 
@@ -47,11 +50,19 @@ export function GenerativePortrait() {
       const samplerContext = sampler.getContext("2d", { willReadFrequently: true });
       if (!samplerContext) return false;
       samplerContext.drawImage(source, cropLeft, cropTop, cropWidth, cropHeight, 0, 0, sampler.width, sampler.height);
+      portraitCanvas = sampler;
       imagePixels = samplerContext.getImageData(0, 0, sampler.width, sampler.height);
       rowStep = Math.max(2, Math.round(height / 220));
       meshStep = Math.max(7, Math.round(width / 42));
       previousMeshRow = new Float32Array(Math.ceil(width / meshStep) + 1);
       previousMeshRow.fill(255);
+      const rowCount = Math.ceil(height / rowStep);
+      const center = Math.floor(rowCount / 2);
+      photoRows = [center];
+      for (let distance = 1; photoRows.length < rowCount; distance += 1) {
+        if (center - distance >= 0) photoRows.push(center - distance);
+        if (center + distance < rowCount) photoRows.push(center + distance);
+      }
       return true;
     };
 
@@ -102,7 +113,7 @@ export function GenerativePortrait() {
         if (x - start > 1) {
           const averageLight = brightnessTotal / Math.max(1, samples);
           context.globalAlpha = 0.45 + (1 - averageLight / 232) * 0.5;
-          context.strokeStyle = "#57dcff";
+          context.strokeStyle = Math.round(y / rowStep) % 5 === 0 ? "#ef5a54" : "#e8c66a";
           context.beginPath();
           context.moveTo(start, y + 0.5);
           context.lineTo(x, y + 0.5);
@@ -121,13 +132,13 @@ export function GenerativePortrait() {
           context.lineTo(meshX, y + rowStep / 2);
         }
         if (luminance < 150 && meshIndex % 3 === 0 && Math.round(y / rowStep) % 4 === 0) {
-          context.fillStyle = "rgba(143,239,255,.78)";
+          context.fillStyle = "rgba(239,90,84,.9)";
           context.fillRect(meshX - 0.7, y - 0.7, 1.4, 1.4);
         }
         previousMeshRow[meshIndex] = luminance;
       }
       context.globalAlpha = 0.52;
-      context.strokeStyle = "#57dcff";
+      context.strokeStyle = Math.round(y / rowStep) % 4 === 0 ? "#ef5a54" : "#e8c66a";
       context.stroke();
       context.globalAlpha = 1;
       nextRow += rowStep;
@@ -136,9 +147,24 @@ export function GenerativePortrait() {
       else {
         resolveTimer = window.setTimeout(() => {
           setPhase("resolving");
-          finishTimer = window.setTimeout(() => setPhase("complete"), 850);
+          frameId = requestAnimationFrame(drawPhotoBands);
         }, 380);
       }
+    };
+
+    const drawPhotoBands = () => {
+      if (!portraitCanvas) {
+        setPhase("complete");
+        return;
+      }
+      for (let band = 0; band < 3 && photoRowIndex < photoRows.length; band += 1) {
+        const y = photoRows[photoRowIndex] * rowStep;
+        const bandHeight = Math.min(rowStep, height - y);
+        context.drawImage(portraitCanvas, 0, y, portraitCanvas.width, bandHeight, 0, y, width, bandHeight);
+        photoRowIndex += 1;
+      }
+      if (photoRowIndex < photoRows.length) frameId = requestAnimationFrame(drawPhotoBands);
+      else finishTimer = window.setTimeout(() => setPhase("complete"), 120);
     };
 
     const begin = () => {
