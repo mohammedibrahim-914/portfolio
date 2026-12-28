@@ -26,91 +26,86 @@ export function TechFieldScene() {
     }
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x0b0c0e, 0.048);
+    scene.fog = new THREE.FogExp2(0x0e0f11, 0.042);
 
-    const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 120);
-    camera.position.set(0, 7.2, 16.5);
-    camera.lookAt(0, -1.2, -2);
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+    camera.position.set(10.5, 9.5, 13.5);
+    camera.lookAt(0, -0.5, 0);
 
-    const group = new THREE.Group();
-    group.position.y = -2.2;
-    scene.add(group);
+    // Studio hardware lighting
+    scene.add(new THREE.AmbientLight(0xd4d6dc, 0.55));
 
-    // Precision architectural lattice terrain
-    const segmentsX = 56;
-    const segmentsZ = 40;
-    const width = 42;
-    const depth = 30;
-    const planeGeo = new THREE.PlaneGeometry(width, depth, segmentsX, segmentsZ);
-    planeGeo.rotateX(-Math.PI / 2);
+    const keyLight = new THREE.DirectionalLight(0xf3f2ee, 1.9);
+    keyLight.position.set(8, 16, 10);
+    scene.add(keyLight);
 
-    const basePositions = new Float32Array(planeGeo.attributes.position.array);
-    const wireframeMat = new THREE.MeshBasicMaterial({
+    const rimLight = new THREE.DirectionalLight(0x8a92a2, 0.9);
+    rimLight.position.set(-14, 6, -10);
+    scene.add(rimLight);
+
+    // Signal vermilion light that tracks the cursor across the matrix
+    const cursorLight = new THREE.PointLight(0xff4d1c, 22, 14, 1.7);
+    cursorLight.position.set(0, 2.5, 0);
+    scene.add(cursorLight);
+
+    // Single-draw-call InstancedMesh: precision architectural micro-pillars
+    const cols = 40;
+    const rows = 40;
+    const count = cols * rows;
+    const spacing = 0.72;
+    const pillarGeo = new THREE.BoxGeometry(0.18, 1, 0.18);
+    pillarGeo.translate(0, 0.5, 0);
+
+    const pillarMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.085,
-      depthWrite: false,
+      roughness: 0.38,
+      metalness: 0.62,
     });
-    const mesh = new THREE.Mesh(planeGeo, wireframeMat);
-    group.add(mesh);
 
-    // Crisp vertex points layered on the same lattice
-    const vertexCount = planeGeo.attributes.position.count;
-    const pointColors = new Float32Array(vertexCount * 3);
-    const silver = new THREE.Color(0xc8cbd2);
-    const cobalt = new THREE.Color(0x4d8eff);
+    const mesh = new THREE.InstancedMesh(pillarGeo, pillarMat, count);
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
 
-    for (let i = 0; i < vertexCount; i += 1) {
-      const px = basePositions[i * 3];
-      const pz = basePositions[i * 3 + 2];
-      const isAccent = Math.abs(px) < 10 && Math.abs(pz + 1) < 6 && i % 11 === 0;
-      const color = isAccent ? cobalt : silver;
-      pointColors[i * 3] = color.r;
-      pointColors[i * 3 + 1] = color.g;
-      pointColors[i * 3 + 2] = color.b;
+    const baseX = new Float32Array(count);
+    const baseZ = new Float32Array(count);
+    const distFromCenter = new Float32Array(count);
+    const dummy = new THREE.Object3D();
+    const baseColor = new THREE.Color(0x2a2d34);
+    const peakColor = new THREE.Color(0xf3f2ee);
+    const accentColor = new THREE.Color(0xff4d1c);
+    const tempColor = new THREE.Color();
+
+    let idx = 0;
+    for (let r = 0; r < rows; r += 1) {
+      for (let c = 0; c < cols; c += 1) {
+        const x = (c - (cols - 1) / 2) * spacing;
+        const z = (r - (rows - 1) / 2) * spacing;
+        baseX[idx] = x;
+        baseZ[idx] = z;
+        distFromCenter[idx] = Math.hypot(x, z);
+        dummy.position.set(x, 0, z);
+        dummy.scale.set(1, 0.25, 1);
+        dummy.updateMatrix();
+        mesh.setMatrixAt(idx, dummy.matrix);
+        mesh.setColorAt(idx, baseColor);
+        idx += 1;
+      }
     }
+    mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    scene.add(mesh);
 
-    const pointsGeo = planeGeo.clone();
-    pointsGeo.setAttribute("color", new THREE.BufferAttribute(pointColors, 3));
-    const pointsMat = new THREE.PointsMaterial({
-      size: 0.075,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.62,
-      depthWrite: false,
-      sizeAttenuation: true,
-    });
-    const points = new THREE.Points(pointsGeo, pointsMat);
-    group.add(points);
+    const pointerTarget = { x: 0.15, y: 0.1 };
+    const pointerCurrent = { x: 0.15, y: 0.1 };
+    const raycaster = new THREE.Raycaster();
+    const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    const cursorWorld = new THREE.Vector3(1.5, 0, 0);
+    const cursorWorldSmooth = new THREE.Vector3(1.5, 0, 0);
+    const ndc = new THREE.Vector2();
 
-    // Minimalist rotating calibration rings floating above the lattice
-    const ringGroup = new THREE.Group();
-    ringGroup.position.set(0, 1.8, -5.5);
-    scene.add(ringGroup);
-
-    const outerRingGeo = new THREE.TorusGeometry(4.6, 0.012, 8, 140);
-    const outerRingMat = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
-      transparent: true,
-      opacity: 0.14,
-    });
-    const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
-    outerRing.rotation.set(Math.PI * 0.44, 0.18, 0);
-    ringGroup.add(outerRing);
-
-    const innerRingGeo = new THREE.TorusGeometry(3.2, 0.014, 8, 120);
-    const innerRingMat = new THREE.MeshBasicMaterial({
-      color: 0x4d8eff,
-      transparent: true,
-      opacity: 0.34,
-    });
-    const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
-    innerRing.rotation.set(Math.PI * 0.36, -0.4, 0.25);
-    ringGroup.add(innerRing);
-
-    const pointerTarget = { x: 0, y: 0 };
-    const pointerCurrent = { x: 0, y: 0 };
+    // Shockwave pulse triggered on click
+    let pulseOriginX = 0;
+    let pulseOriginZ = 0;
+    let pulseAge = 99;
     let scrollProgress = 0;
 
     const resize = () => {
@@ -130,50 +125,76 @@ export function TechFieldScene() {
     const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reducedMotion = reducedQuery.matches;
 
-    const updateGeometry = (t: number) => {
-      const meshPos = planeGeo.attributes.position.array as Float32Array;
-      const ptsPos = pointsGeo.attributes.position.array as Float32Array;
-      const cursorWorldX = pointerCurrent.x * 13;
-      const cursorWorldZ = -pointerCurrent.y * 9 - 2;
+    const updateInstances = (t: number) => {
+      for (let i = 0; i < count; i += 1) {
+        const x = baseX[i];
+        const z = baseZ[i];
+        const radial = distFromCenter[i];
 
-      for (let i = 0; i < vertexCount; i += 1) {
-        const idx = i * 3;
-        const bx = basePositions[idx];
-        const bz = basePositions[idx + 2];
+        // Circular vignette fade so matrix reads as a sculpted instrument
+        const mask = Math.max(0, 1 - Math.pow(radial / 15.2, 2.2));
+        if (mask < 0.02) {
+          dummy.position.set(x, -1, z);
+          dummy.scale.set(0.01, 0.01, 0.01);
+          dummy.updateMatrix();
+          mesh.setMatrixAt(i, dummy.matrix);
+          continue;
+        }
 
-        const waveA = Math.sin(bx * 0.22 + t * 0.45) * 0.65;
-        const waveB = Math.cos(bz * 0.26 + t * 0.35) * 0.55;
-        const ridge = Math.sin((bx + bz) * 0.14 - t * 0.28) * 0.42;
+        const wave =
+          Math.sin(radial * 0.55 - t * 1.15) * 0.55 +
+          Math.cos(x * 0.34 + t * 0.55) * 0.32 +
+          Math.sin(z * 0.32 - t * 0.45) * 0.28;
 
-        const dx = bx - cursorWorldX;
-        const dz = bz - cursorWorldZ;
-        const distSq = dx * dx + dz * dz;
-        const ripple = Math.exp(-distSq * 0.035) * 1.45;
+        const cdx = x - cursorWorldSmooth.x;
+        const cdz = z - cursorWorldSmooth.z;
+        const cursorDistSq = cdx * cdx + cdz * cdz;
+        const cursorLift = Math.exp(-cursorDistSq * 0.09) * 2.25;
 
-        const y = waveA + waveB + ridge + ripple;
-        meshPos[idx + 1] = y;
-        ptsPos[idx + 1] = y;
+        // Expanding shockwave ring on click
+        let pulseLift = 0;
+        if (pulseAge < 3.2) {
+          const pd = Math.hypot(x - pulseOriginX, z - pulseOriginZ);
+          const ringRadius = pulseAge * 7.5;
+          const ringWidth = Math.exp(-Math.pow(pd - ringRadius, 2) * 0.38);
+          pulseLift = ringWidth * Math.exp(-pulseAge * 1.05) * 2.8;
+        }
+
+        const height = Math.max(0.12, (1.1 + wave + cursorLift + pulseLift) * mask);
+
+        dummy.position.set(x, 0, z);
+        dummy.scale.set(1, height, 1);
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+
+        const energy = THREE.MathUtils.clamp((height - 0.5) / 2.2, 0, 1);
+        const accentMix = THREE.MathUtils.clamp(cursorLift * 0.36 + pulseLift * 0.48, 0, 1);
+        tempColor.copy(baseColor).lerp(peakColor, energy * 0.55).lerp(accentColor, accentMix);
+        mesh.setColorAt(i, tempColor);
       }
 
-      planeGeo.attributes.position.needsUpdate = true;
-      pointsGeo.attributes.position.needsUpdate = true;
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     };
 
     const renderFrame = (t: number, dt: number) => {
-      const smoothing = 1 - Math.exp(-3.1 * dt);
-      pointerCurrent.x += (pointerTarget.x - pointerCurrent.x) * smoothing;
-      pointerCurrent.y += (pointerTarget.y - pointerCurrent.y) * smoothing;
+      const smooth = 1 - Math.exp(-3.4 * dt);
+      pointerCurrent.x += (pointerTarget.x - pointerCurrent.x) * smooth;
+      pointerCurrent.y += (pointerTarget.y - pointerCurrent.y) * smooth;
+      cursorWorldSmooth.lerp(cursorWorld, 1 - Math.exp(-5.0 * dt));
 
-      updateGeometry(reducedMotion ? 0 : t);
+      if (!reducedMotion && pulseAge < 4) {
+        pulseAge += dt;
+      }
 
-      camera.position.x = pointerCurrent.x * 1.85;
-      camera.position.y = 7.2 + pointerCurrent.y * 0.9 - scrollProgress * 1.4;
-      camera.lookAt(0, -1.2 - scrollProgress * 0.8, -2);
+      cursorLight.position.set(cursorWorldSmooth.x, 2.8, cursorWorldSmooth.z);
 
-      ringGroup.rotation.y = (reducedMotion ? 0 : t * 0.08) + pointerCurrent.x * 0.18;
-      ringGroup.rotation.x = pointerCurrent.y * 0.08;
-      innerRing.rotation.z = reducedMotion ? 0.25 : 0.25 + t * 0.12;
-      outerRing.rotation.z = reducedMotion ? 0 : -t * 0.06;
+      updateInstances(reducedMotion ? 0.6 : t);
+
+      camera.position.x = 10.5 + pointerCurrent.x * 2.2;
+      camera.position.y = 9.5 + pointerCurrent.y * 1.3 - scrollProgress * 2.6;
+      camera.position.z = 13.5 - scrollProgress * 2.4;
+      camera.lookAt(0, -0.4 - scrollProgress * 0.8, 0);
 
       renderer.render(scene, camera);
     };
@@ -181,13 +202,30 @@ export function TechFieldScene() {
     const onPointerMove = (event: PointerEvent) => {
       if (reducedMotion) return;
       const rect = container.getBoundingClientRect();
-      pointerTarget.x = THREE.MathUtils.clamp(((event.clientX - rect.left) / rect.width - 0.5) * 2, -1, 1);
-      pointerTarget.y = THREE.MathUtils.clamp(((event.clientY - rect.top) / rect.height - 0.5) * -2, -1, 1);
+      const nx = THREE.MathUtils.clamp(((event.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+      const ny = THREE.MathUtils.clamp(-(((event.clientY - rect.top) / rect.height) * 2 - 1), -1, 1);
+      pointerTarget.x = nx;
+      pointerTarget.y = ny;
+
+      ndc.set(nx, ny);
+      raycaster.setFromCamera(ndc, camera);
+      raycaster.ray.intersectPlane(groundPlane, cursorWorld);
     };
 
-    const onPointerLeave = () => {
-      pointerTarget.x = 0;
-      pointerTarget.y = 0;
+    const onPointerDown = (event: PointerEvent) => {
+      if (reducedMotion) return;
+      const rect = container.getBoundingClientRect();
+      if (event.clientY > rect.bottom) return;
+      const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
+      ndc.set(nx, ny);
+      raycaster.setFromCamera(ndc, camera);
+      const hit = new THREE.Vector3();
+      if (raycaster.ray.intersectPlane(groundPlane, hit)) {
+        pulseOriginX = hit.x;
+        pulseOriginZ = hit.z;
+        pulseAge = 0;
+      }
     };
 
     const onScroll = () => {
@@ -216,7 +254,7 @@ export function TechFieldScene() {
     const syncLoop = () => {
       if (reducedMotion) {
         stopLoop();
-        renderFrame(0, 1 / 60);
+        renderFrame(0.6, 1 / 60);
         return;
       }
       if (isVisible && isTabVisible) {
@@ -245,12 +283,11 @@ export function TechFieldScene() {
 
     const onMotionChange = (event: MediaQueryListEvent) => {
       reducedMotion = event.matches;
-      if (reducedMotion) onPointerLeave();
       syncLoop();
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerleave", onPointerLeave);
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", onVisibilityChange);
     reducedQuery.addEventListener("change", onMotionChange);
@@ -262,18 +299,12 @@ export function TechFieldScene() {
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       reducedQuery.removeEventListener("change", onMotionChange);
-      planeGeo.dispose();
-      wireframeMat.dispose();
-      pointsGeo.dispose();
-      pointsMat.dispose();
-      outerRingGeo.dispose();
-      outerRingMat.dispose();
-      innerRingGeo.dispose();
-      innerRingMat.dispose();
+      pillarGeo.dispose();
+      pillarMat.dispose();
       renderer.dispose();
     };
   }, []);

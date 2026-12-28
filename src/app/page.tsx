@@ -1,31 +1,41 @@
 import Image from "next/image";
 import { portfolio } from "@/data/portfolio";
 import { Navbar } from "@/components/Navbar";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { TechFieldScene } from "@/components/TechFieldScene";
+import { WorkShowcase } from "@/components/WorkShowcase";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { MagneticLink } from "@/components/MagneticLink";
 import { Certifications, SocialLinks, Toolbox } from "@/components/Toolbox";
-import { ProjectArtwork } from "@/components/ProjectArtwork";
 import { Reveal } from "@/components/Reveal";
 import { GenerativePortrait } from "@/components/GenerativePortrait";
 
 export default function Home() {
   return (
     <>
+      <ScrollProgress />
       <Navbar />
 
       <main>
         <section className="hero" id="home">
           <TechFieldScene />
-          <div className="hero-vignette" aria-hidden="true" />
-          <div className="hero-content">
-            <h1>Mohammed Ibrahim</h1>
-            <p className="hero-summary">
-              Computer Engineering student building full-stack software, workflow engines, and practical AI systems.
-            </p>
-            <MagneticLink className="button-primary" href="#work">
-              Explore work <span aria-hidden="true">→</span>
-            </MagneticLink>
+          <div className="hero-scrim" aria-hidden="true" />
+          <div className="hero-inner">
+            <div className="hero-copy">
+              <h1>
+                Mohammed
+                <br />
+                Ibrahim
+              </h1>
+              <p className="hero-summary">
+                Computer Engineering student designing full-stack software, workflow engines, and applied AI systems.
+              </p>
+              <div className="hero-cta-row">
+                <MagneticLink className="button-primary" href="#work">
+                  Explore work <span aria-hidden="true">→</span>
+                </MagneticLink>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -34,41 +44,12 @@ export default function Home() {
             <div className="section-header">
               <h2>Selected work</h2>
               <p className="section-note">
-                Software prototypes, full-stack platforms, and blockchain learning tools built from underlying logic to interface.
+                Select a build to inspect its architecture, stack, and repository.
               </p>
             </div>
-
-            <div className="work-list">
-              {portfolio.projects.map((project) => (
-                <Reveal key={project.name}>
-                  <article className="work-row">
-                    <div>
-                      <div className="work-meta">
-                        {project.category}
-                        {project.period ? ` · ${project.period}` : ""}
-                        {project.credits ? ` · ${project.credits}` : ""}
-                      </div>
-                      <h3>{project.name}</h3>
-                      <p>{project.description}</p>
-                      <div className="work-foot">
-                        <span className="work-stack">{project.stack.join(" · ")}</span>
-                        <a
-                          href={project.href}
-                          className="inline-link"
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          View repository <span aria-hidden="true">↗</span>
-                        </a>
-                      </div>
-                    </div>
-                    <div className="work-visual">
-                      <ProjectArtwork name={project.name} />
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal>
+              <WorkShowcase />
+            </Reveal>
           </section>
 
           <section className="section" id="about">
@@ -92,7 +73,7 @@ export default function Home() {
             <div className="section-header">
               <h2>Technical stack</h2>
               <p className="section-note">
-                Languages, frameworks, databases, and development tools used across my projects.
+                Languages, frameworks, databases, and developer tooling across my projects.
               </p>
             </div>
             <Reveal>
@@ -146,9 +127,9 @@ export default function Home() {
               <h2>Research</h2>
             </div>
             <Reveal>
-              <div className="research-panel">
+              <div className="research-plate">
                 <div className="research-side">
-                  <div>{portfolio.research.status}</div>
+                  <div className="research-status">{portfolio.research.status}</div>
                   <div>{portfolio.research.date}</div>
                   <div>Manuscript {portfolio.research.manuscript}</div>
                 </div>
@@ -187,7 +168,7 @@ export default function Home() {
           <section className="contact-section" id="contact">
             <h2>Have something worth building?</h2>
             <p>
-              Open to internships, thoughtful collaborations, and conversations about AI, full-stack software, and developer tools.
+              Open to internships, collaborations, and conversations about AI, full-stack software, and developer tools.
             </p>
             <div className="contact-actions">
               <MagneticLink className="button-primary" href={`mailto:${portfolio.email}`}>

@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import {
   siPython,
   siJavascript,
@@ -22,36 +25,53 @@ const icons: Record<string, { title: string; path: string }> = {
   siSqlalchemy, siPostgresql, siSqlite, siGit, siGithub, siLinux,
 };
 
-const TOOL_GROUPS = ["Languages", "Frameworks & APIs", "Data & Storage", "DevOps & Tooling"] as const;
+const FILTERS = ["All", "Languages", "Frameworks & APIs", "Data & Storage", "DevOps & Tooling"] as const;
+type Filter = (typeof FILTERS)[number];
 
 export function Toolbox() {
+  const [filter, setFilter] = useState<Filter>("All");
+  const visible =
+    filter === "All"
+      ? portfolio.tools
+      : portfolio.tools.filter((tool) => tool.group === filter);
+
   return (
-    <div className="tool-groups">
-      {TOOL_GROUPS.map((groupName) => {
-        const items = portfolio.tools.filter((tool) => tool.group === groupName);
-        return (
-          <div className="tool-group" key={groupName}>
-            <div className="tool-group-label">{groupName}</div>
-            <div className="tool-grid">
-              {items.map((tool) => {
-                const icon = "icon" in tool ? icons[tool.icon] : null;
-                return (
-                  <div className="tool-card" key={tool.name}>
-                    <span className="tool-icon" aria-hidden="true">
-                      {icon ? (
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d={icon.path} /></svg>
-                      ) : (
-                        <span className="tool-mark">{"mark" in tool ? tool.mark : "<>"}</span>
-                      )}
-                    </span>
-                    <span className="tool-name">{tool.name}</span>
-                  </div>
-                );
-              })}
+    <div className="stack-browser">
+      <div className="stack-tabs" role="tablist" aria-label="Filter technologies">
+        {FILTERS.map((item) => (
+          <button
+            key={item}
+            type="button"
+            role="tab"
+            aria-selected={filter === item}
+            className={`stack-tab ${filter === item ? "is-active" : ""}`}
+            onClick={() => setFilter(item)}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+
+      <div className="stack-grid" role="tabpanel" aria-label={filter}>
+        {visible.map((tool) => {
+          const icon = "icon" in tool ? icons[tool.icon] : null;
+          return (
+            <div className="stack-item" key={tool.name}>
+              <span className="stack-icon" aria-hidden="true">
+                {icon ? (
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d={icon.path} /></svg>
+                ) : (
+                  <span className="stack-mark">{"mark" in tool ? tool.mark : "<>"}</span>
+                )}
+              </span>
+              <span className="stack-copy">
+                <span className="stack-name">{tool.name}</span>
+                <span className="stack-group">{tool.group}</span>
+              </span>
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -97,7 +117,6 @@ export function Certifications() {
               {issuerIcon ? <svg viewBox="0 0 24 24" fill="currentColor"><path d={issuerIcon.path} /></svg> : <AwardIcon />}
             </span>
             <span className="certification-copy"><strong>{name}</strong><small>{issuer}</small></span>
-            <span className="certification-check" aria-hidden="true">↗</span>
           </article>
         );
       })}
