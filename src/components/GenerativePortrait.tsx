@@ -74,7 +74,7 @@ export function GenerativePortrait() {
       canvas.width = Math.max(1, Math.round(width * ratio));
       canvas.height = Math.max(1, Math.round(height * ratio));
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      context.fillStyle = "#0a1726";
+      context.fillStyle = "#0b0f17";
       context.fillRect(0, 0, width, height);
     };
 
@@ -113,7 +113,7 @@ export function GenerativePortrait() {
         if (x - start > 1) {
           const averageLight = brightnessTotal / Math.max(1, samples);
           context.globalAlpha = 0.45 + (1 - averageLight / 232) * 0.5;
-          context.strokeStyle = Math.round(y / rowStep) % 5 === 0 ? "#ef5a54" : "#e8c66a";
+          context.strokeStyle = Math.round(y / rowStep) % 5 === 0 ? "#34d399" : "#38bdf8";
           context.beginPath();
           context.moveTo(start, y + 0.5);
           context.lineTo(x, y + 0.5);
@@ -132,13 +132,13 @@ export function GenerativePortrait() {
           context.lineTo(meshX, y + rowStep / 2);
         }
         if (luminance < 150 && meshIndex % 3 === 0 && Math.round(y / rowStep) % 4 === 0) {
-          context.fillStyle = "rgba(239,90,84,.9)";
+          context.fillStyle = "rgba(52,211,153,.9)";
           context.fillRect(meshX - 0.7, y - 0.7, 1.4, 1.4);
         }
         previousMeshRow[meshIndex] = luminance;
       }
       context.globalAlpha = 0.52;
-      context.strokeStyle = Math.round(y / rowStep) % 4 === 0 ? "#ef5a54" : "#e8c66a";
+      context.strokeStyle = Math.round(y / rowStep) % 4 === 0 ? "#34d399" : "#38bdf8";
       context.stroke();
       context.globalAlpha = 1;
       nextRow += rowStep;

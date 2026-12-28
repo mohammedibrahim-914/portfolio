@@ -25,9 +25,9 @@ export function AmbientScene() {
     const count = window.innerWidth < 650 ? 48 : 92;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
-    const red = new THREE.Color("#d6534b");
-    const gold = new THREE.Color("#e4bd69");
-    const blue = new THREE.Color("#42698f");
+    const red = new THREE.Color("#38bdf8");
+    const gold = new THREE.Color("#34d399");
+    const blue = new THREE.Color("#6366f1");
     for (let i = 0; i < count; i += 1) {
       const angle = i * 2.399963229728653;
       const radius = 3.5 + Math.sqrt(i / count) * 23;
@@ -41,10 +41,10 @@ export function AmbientScene() {
     }
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-    const particles = new THREE.Points(geometry, new THREE.PointsMaterial({ size: 0.085, vertexColors: true, transparent: true, opacity: 0.56, depthWrite: false, sizeAttenuation: true }));
+    const particles = new THREE.Points(geometry, new THREE.PointsMaterial({ size: 0.085, vertexColors: true, transparent: true, opacity: 0.48, depthWrite: false, sizeAttenuation: true }));
     scene.add(particles);
 
-    const orbitMaterial = new THREE.MeshBasicMaterial({ color: 0xb33d43, transparent: true, opacity: 0.13, wireframe: true });
+    const orbitMaterial = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.075, wireframe: true });
     const orbit = new THREE.Mesh(new THREE.IcosahedronGeometry(6.5, 1), orbitMaterial);
     orbit.position.set(-12, 1.5, -10);
     orbit.rotation.set(0.4, 0.2, -0.2);

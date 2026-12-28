@@ -22,17 +22,33 @@ const icons: Record<string, { title: string; path: string }> = {
   siSqlalchemy, siPostgresql, siSqlite, siGit, siGithub, siLinux,
 };
 
+const TOOL_GROUPS = ["Languages", "Frameworks & APIs", "Data & Storage", "DevOps & Tooling"] as const;
+
 export function Toolbox() {
   return (
-    <div className="tool-grid">
-      {portfolio.tools.map((tool) => {
-        const icon = "icon" in tool ? icons[tool.icon] : null;
+    <div className="tool-groups">
+      {TOOL_GROUPS.map((groupName) => {
+        const items = portfolio.tools.filter((tool) => tool.group === groupName);
         return (
-          <div className="tool-card" key={tool.name}>
-            <span className="tool-icon" aria-hidden="true">
-              {icon ? <svg viewBox="0 0 24 24" fill="currentColor"><path d={icon.path} /></svg> : <span className="tool-mark">{"mark" in tool ? tool.mark : "<>"}</span>}
-            </span>
-            <span className="tool-name">{tool.name}</span>
+          <div className="tool-group" key={groupName}>
+            <div className="tool-group-label">{groupName}</div>
+            <div className="tool-grid">
+              {items.map((tool) => {
+                const icon = "icon" in tool ? icons[tool.icon] : null;
+                return (
+                  <div className="tool-card" key={tool.name}>
+                    <span className="tool-icon" aria-hidden="true">
+                      {icon ? (
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d={icon.path} /></svg>
+                      ) : (
+                        <span className="tool-mark">{"mark" in tool ? tool.mark : "<>"}</span>
+                      )}
+                    </span>
+                    <span className="tool-name">{tool.name}</span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         );
       })}
@@ -81,7 +97,7 @@ export function Certifications() {
               {issuerIcon ? <svg viewBox="0 0 24 24" fill="currentColor"><path d={issuerIcon.path} /></svg> : <AwardIcon />}
             </span>
             <span className="certification-copy"><strong>{name}</strong><small>{issuer}</small></span>
-            <span className="certification-check" aria-hidden="true">✳</span>
+            <span className="certification-check" aria-hidden="true">↗</span>
           </article>
         );
       })}
