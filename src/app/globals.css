@@ -13,6 +13,13 @@
   --text-heading: clamp(1.65rem, 2.8vw, 2.25rem);
   --text-body: 0.96875rem;
   --text-sm: 0.8125rem;
+
+  /* Motion tokens */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
 }
 
 * {
@@ -65,14 +72,28 @@ button:focus-visible {
   z-index: 40;
   background: transparent;
   border-bottom: 1px solid transparent;
-  transition: background-color 0.22s ease, border-color 0.22s ease, backdrop-filter 0.22s ease;
+  transition: border-color var(--duration-base) var(--ease-out);
+}
+
+.topbar-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(11, 12, 14, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-out);
 }
 
 .topbar-wrap.is-scrolled {
-  background: rgba(11, 12, 14, 0.82);
   border-bottom-color: var(--line);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+}
+
+.topbar-wrap.is-scrolled::before {
+  opacity: 1;
 }
 
 .topbar {
@@ -104,7 +125,7 @@ button:focus-visible {
   color: var(--text-secondary);
   font-size: var(--text-sm);
   font-weight: 500;
-  transition: color 0.18s ease;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .topbar nav a:hover {
@@ -118,7 +139,7 @@ button:focus-visible {
   padding: 7px 14px;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
-  transition: border-color 0.18s ease, background-color 0.18s ease;
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
 
 .nav-cta:hover {
@@ -209,7 +230,7 @@ button:focus-visible {
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition: opacity var(--duration-fast) var(--ease-out);
 }
 
 .button-primary:hover {
@@ -281,7 +302,7 @@ button:focus-visible {
   gap: 48px;
   padding: 40px 0;
   border-bottom: 1px solid var(--line);
-  transition: border-color 0.2s ease;
+  transition: border-color var(--duration-base) var(--ease-out);
 }
 
 .work-row:hover {
@@ -331,12 +352,12 @@ button:focus-visible {
   color: var(--text);
   font-size: var(--text-sm);
   font-weight: 500;
-  transition: color 0.18s ease;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .inline-link span {
   color: var(--accent);
-  transition: transform 0.18s ease;
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .inline-link:hover {
@@ -353,7 +374,7 @@ button:focus-visible {
   border: 1px solid var(--line);
   overflow: hidden;
   padding: 12px;
-  transition: border-color 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color var(--duration-base) var(--ease-out), transform var(--duration-slow) var(--ease-out);
 }
 
 .work-row:hover .work-visual {
@@ -404,7 +425,7 @@ button:focus-visible {
   height: 100%;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.35s ease;
+  transition: opacity var(--duration-slow) var(--ease-out);
 }
 
 .portrait-generator.phase-drawing img,
@@ -419,22 +440,23 @@ button:focus-visible {
 
 .portrait-generator.phase-complete img {
   opacity: 1;
-  transition: opacity 0.22s ease;
+  transition: opacity var(--duration-base) var(--ease-out);
 }
 
 .portrait-generator.phase-complete .portrait-generation-canvas {
   opacity: 0;
-  transition: opacity 0.22s ease;
+  transition: opacity var(--duration-base) var(--ease-out);
 }
 
 .portrait-scan-overlay {
+  --portrait-scan-travel: 432px;
   position: absolute;
   z-index: 3;
   inset: 14px;
   overflow: hidden;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity var(--duration-base) var(--ease-out);
 }
 
 .portrait-scan-overlay::before {
@@ -457,11 +479,12 @@ button:focus-visible {
   position: absolute;
   left: 0;
   right: 0;
-  top: -3%;
+  top: 0;
   height: 1.5px;
   background: var(--accent);
   box-shadow: 0 0 10px 1px rgba(77, 142, 255, 0.65);
-  animation: portrait-scan 2.4s ease-in-out infinite alternate;
+  transform: translate3d(0, -8px, 0);
+  animation: portrait-scan 2.4s var(--ease-in-out) infinite alternate;
 }
 
 .portrait-generator.phase-drawing .portrait-scan-overlay,
@@ -470,7 +493,8 @@ button:focus-visible {
 }
 
 @keyframes portrait-scan {
-  to { top: 103%; }
+  from { transform: translate3d(0, -8px, 0); }
+  to { transform: translate3d(0, calc(var(--portrait-scan-travel) + 8px), 0); }
 }
 
 .about-copy h2 {
@@ -528,7 +552,7 @@ button:focus-visible {
   gap: 11px;
   color: var(--text-secondary);
   font-size: var(--text-body);
-  transition: color 0.16s ease;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .tool-card:hover {
@@ -814,7 +838,7 @@ button:focus-visible {
   color: var(--text-secondary);
   font-size: var(--text-sm);
   border-bottom: 1px solid var(--line-strong);
-  transition: color 0.18s ease, border-color 0.18s ease;
+  transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
 }
 
 .copy-email-link:hover {
@@ -845,7 +869,7 @@ button:focus-visible {
   color: var(--text-secondary);
   display: grid;
   place-items: center;
-  transition: color 0.18s ease;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .social-links a:hover {
@@ -908,6 +932,9 @@ button:focus-visible {
   }
   .about-portrait {
     height: 400px;
+  }
+  .portrait-scan-overlay {
+    --portrait-scan-travel: 372px;
   }
 }
 

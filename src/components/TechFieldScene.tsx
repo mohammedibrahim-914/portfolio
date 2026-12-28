@@ -159,9 +159,10 @@ export function TechFieldScene() {
       pointsGeo.attributes.position.needsUpdate = true;
     };
 
-    const renderFrame = (t: number) => {
-      pointerCurrent.x += (pointerTarget.x - pointerCurrent.x) * 0.05;
-      pointerCurrent.y += (pointerTarget.y - pointerCurrent.y) * 0.05;
+    const renderFrame = (t: number, dt: number) => {
+      const smoothing = 1 - Math.exp(-3.1 * dt);
+      pointerCurrent.x += (pointerTarget.x - pointerCurrent.x) * smoothing;
+      pointerCurrent.y += (pointerTarget.y - pointerCurrent.y) * smoothing;
 
       updateGeometry(reducedMotion ? 0 : t);
 
@@ -193,34 +194,77 @@ export function TechFieldScene() {
       scrollProgress = THREE.MathUtils.clamp(window.scrollY / Math.max(window.innerHeight, 1), 0, 1);
     };
 
+    let raf = 0;
+    let lastNow = performance.now();
+    let isVisible = true;
+    let isTabVisible = !document.hidden;
+
+    const animate = (now: number) => {
+      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      lastNow = now;
+      renderFrame(now * 0.001, dt);
+      raf = requestAnimationFrame(animate);
+    };
+
+    const stopLoop = () => {
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+
+    const syncLoop = () => {
+      if (reducedMotion) {
+        stopLoop();
+        renderFrame(0, 1 / 60);
+        return;
+      }
+      if (isVisible && isTabVisible) {
+        if (!raf) {
+          lastNow = performance.now();
+          raf = requestAnimationFrame(animate);
+        }
+      } else {
+        stopLoop();
+      }
+    };
+
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        syncLoop();
+      },
+      { threshold: 0.01 },
+    );
+    visibilityObserver.observe(container);
+
+    const onVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      syncLoop();
+    };
+
     const onMotionChange = (event: MediaQueryListEvent) => {
       reducedMotion = event.matches;
       if (reducedMotion) onPointerLeave();
+      syncLoop();
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerleave", onPointerLeave);
     window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
     reducedQuery.addEventListener("change", onMotionChange);
 
-    let raf = 0;
-    const animate = (now: number) => {
-      renderFrame(now * 0.001);
-      raf = requestAnimationFrame(animate);
-    };
-
-    if (reducedMotion) {
-      renderFrame(0);
-    } else {
-      raf = requestAnimationFrame(animate);
-    }
+    syncLoop();
 
     return () => {
-      cancelAnimationFrame(raf);
+      stopLoop();
       resizeObserver.disconnect();
+      visibilityObserver.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       reducedQuery.removeEventListener("change", onMotionChange);
       planeGeo.dispose();
       wireframeMat.dispose();
