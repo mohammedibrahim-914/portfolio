@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { portfolio } from "@/data/portfolio";
 import "./globals.css";
 
@@ -15,14 +15,9 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-const portfolioTitle = `${portfolio.name} — Computer Engineering & AI Software`;
-const portfolioDescription = `Computer Engineering student and AI software builder creating full-stack applications, workflow systems, and AI-assisted prototypes.`;
+const portfolioTitle = `${portfolio.name} — Software & AI Engineering`;
+const portfolioDescription =
+  "Computer Engineering student building full-stack software, workflow systems, and practical AI prototypes.";
 
 export const metadata: Metadata = {
   title: portfolioTitle,
@@ -36,12 +31,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07090d",
+  themeColor: "#0b0c0e",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>{children}</body>
     </html>
   );

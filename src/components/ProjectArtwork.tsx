@@ -1,117 +1,80 @@
 export function ProjectArtwork({ name }: { name: string }) {
   if (name === "EcoBite") return (
-    <svg className="project-art" viewBox="0 0 520 260" role="img" aria-label="Architecture preview of EcoBite smart cafeteria dashboard">
-      <defs>
-        <linearGradient id="ecoGrad" x1="0" x2="1" y1="0" y2="1">
-          <stop stopColor="#0f1f2e" />
-          <stop offset="1" stopColor="#0a121c" />
-        </linearGradient>
-      </defs>
-      <rect x="44" y="28" width="432" height="204" rx="14" fill="url(#ecoGrad)" stroke="#38bdf8" strokeOpacity=".28" />
-      <rect x="64" y="46" width="392" height="26" rx="6" fill="#070b12" stroke="#ffffff" strokeOpacity=".06" />
-      <circle cx="80" cy="59" r="3.5" fill="#ef4444" opacity=".8" />
-      <circle cx="92" cy="59" r="3.5" fill="#f59e0b" opacity=".8" />
-      <circle cx="104" cy="59" r="3.5" fill="#34d399" opacity=".8" />
-      <rect x="122" y="55" width="90" height="8" rx="4" fill="#1e293b" />
-      <rect x="382" y="53" width="60" height="12" rx="6" fill="#34d399" fillOpacity=".15" stroke="#34d399" strokeOpacity=".4" />
-      <rect x="64" y="86" width="122" height="126" rx="10" fill="#0d1724" stroke="#ffffff" strokeOpacity=".07" />
-      <circle cx="125" cy="134" r="28" fill="#0b2922" stroke="#34d399" strokeWidth="2" strokeOpacity=".75" />
-      <path d="M113 137c7-16 19-15 26-3-6 14-17 18-26 3Z" fill="#34d399" fillOpacity=".85" />
-      <rect x="86" y="176" width="78" height="6" rx="3" fill="#475569" />
-      <rect x="98" y="190" width="54" height="5" rx="2.5" fill="#334155" />
-      <rect x="200" y="86" width="256" height="78" rx="10" fill="#0d1724" stroke="#ffffff" strokeOpacity=".07" />
-      <path d="M218 142l32-20 30 9 34-26 32 16 38-22 36 18" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M218 142l32-20 30 9 34-26 32 16 38-22 36 18v12H218Z" fill="#38bdf8" fillOpacity=".09" />
-      <rect x="200" y="176" width="122" height="36" rx="8" fill="#0f2536" stroke="#38bdf8" strokeOpacity=".35" />
-      <rect x="216" y="191" width="58" height="6" rx="3" fill="#7dd3fc" fillOpacity=".85" />
-      <rect x="334" y="176" width="122" height="36" rx="8" fill="#0d1724" stroke="#ffffff" strokeOpacity=".07" />
-      <rect x="350" y="191" width="70" height="6" rx="3" fill="#34d399" fillOpacity=".75" />
+    <svg className="project-art" viewBox="0 0 480 240" role="img" aria-label="Wireframe preview of EcoBite cafeteria dashboard">
+      <rect x="32" y="24" width="416" height="192" rx="8" fill="#111317" stroke="rgba(255,255,255,0.1)" />
+      <line x1="32" y1="54" x2="448" y2="54" stroke="rgba(255,255,255,0.07)" />
+      <circle cx="52" cy="39" r="3" fill="rgba(255,255,255,0.22)" />
+      <circle cx="64" cy="39" r="3" fill="rgba(255,255,255,0.22)" />
+      <circle cx="76" cy="39" r="3" fill="rgba(255,255,255,0.22)" />
+      <rect x="52" y="72" width="112" height="124" rx="6" fill="#0d0f13" stroke="rgba(255,255,255,0.07)" />
+      <circle cx="108" cy="122" r="24" fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="1.25" />
+      <path d="M108 98a24 24 0 0 1 20 37" fill="none" stroke="#4d8eff" strokeWidth="2" />
+      <rect x="74" y="164" width="68" height="5" rx="2.5" fill="rgba(255,255,255,0.16)" />
+      <rect x="86" y="177" width="44" height="4" rx="2" fill="rgba(255,255,255,0.08)" />
+      <rect x="180" y="72" width="248" height="76" rx="6" fill="#0d0f13" stroke="rgba(255,255,255,0.07)" />
+      <path d="M198 130l34-20 34 8 36-24 34 15 40-20 34 14" fill="none" stroke="#4d8eff" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="198" y1="136" x2="410" y2="136" stroke="rgba(255,255,255,0.06)" />
+      <rect x="180" y="162" width="118" height="34" rx="6" fill="#0d0f13" stroke="rgba(255,255,255,0.07)" />
+      <rect x="196" y="176" width="56" height="5" rx="2.5" fill="rgba(255,255,255,0.22)" />
+      <rect x="310" y="162" width="118" height="34" rx="6" fill="#0d0f13" stroke="rgba(255,255,255,0.07)" />
+      <rect x="326" y="176" width="68" height="5" rx="2.5" fill="rgba(77,142,255,0.55)" />
     </svg>
   );
 
   if (name === "DecentraMart") return (
-    <svg className="project-art" viewBox="0 0 520 260" role="img" aria-label="Architecture preview of DecentraMart Merkle ledger and smart contract">
-      <defs>
-        <linearGradient id="dmGrad" x1="0" x2="1" y1="0" y2="1">
-          <stop stopColor="#141830" />
-          <stop offset="1" stopColor="#0a0e1a" />
-        </linearGradient>
-      </defs>
-      <rect x="44" y="28" width="432" height="204" rx="14" fill="url(#dmGrad)" stroke="#818cf8" strokeOpacity=".28" />
-      <g stroke="#818cf8" strokeOpacity=".45" strokeWidth="1.5" strokeDasharray="4 4">
-        <path d="M260 88L148 146M260 88L372 146M148 146L260 192M372 146L260 192M148 146H372" />
+    <svg className="project-art" viewBox="0 0 480 240" role="img" aria-label="Wireframe preview of DecentraMart Merkle tree and ledger">
+      <rect x="32" y="24" width="416" height="192" rx="8" fill="#111317" stroke="rgba(255,255,255,0.1)" />
+      <g stroke="rgba(255,255,255,0.16)" strokeWidth="1.2" strokeDasharray="3 4">
+        <path d="M240 80L138 140M240 80L342 140M138 140L240 182M342 140L240 182" />
       </g>
-      <rect x="200" y="54" width="120" height="44" rx="9" fill="#1b2140" stroke="#818cf8" strokeWidth="1.5" />
-      <rect x="218" y="69" width="84" height="5" rx="2.5" fill="#c7d2fe" fillOpacity=".9" />
-      <rect x="232" y="81" width="56" height="4" rx="2" fill="#818cf8" fillOpacity=".65" />
-      <rect x="86" y="124" width="124" height="44" rx="9" fill="#12182d" stroke="#38bdf8" strokeOpacity=".55" />
-      <circle cx="106" cy="146" r="5" fill="#38bdf8" />
-      <rect x="120" y="140" width="70" height="5" rx="2.5" fill="#bae6fd" fillOpacity=".85" />
-      <rect x="120" y="151" width="44" height="4" rx="2" fill="#64748b" />
-      <rect x="310" y="124" width="124" height="44" rx="9" fill="#12182d" stroke="#34d399" strokeOpacity=".55" />
-      <circle cx="330" cy="146" r="5" fill="#34d399" />
-      <rect x="344" y="140" width="70" height="5" rx="2.5" fill="#a7f3d0" fillOpacity=".85" />
-      <rect x="344" y="151" width="48" height="4" rx="2" fill="#64748b" />
-      <rect x="190" y="178" width="140" height="36" rx="18" fill="#1e1b4b" stroke="#818cf8" strokeOpacity=".6" />
-      <circle cx="212" cy="196" r="4" fill="#34d399" />
-      <rect x="226" y="193" width="82" height="5" rx="2.5" fill="#e0e7ff" fillOpacity=".85" />
+      <rect x="182" y="48" width="116" height="38" rx="6" fill="#0d0f13" stroke="#4d8eff" strokeWidth="1.25" />
+      <rect x="202" y="64" width="76" height="5" rx="2.5" fill="rgba(255,255,255,0.45)" />
+      <rect x="80" y="122" width="116" height="38" rx="6" fill="#0d0f13" stroke="rgba(255,255,255,0.14)" />
+      <circle cx="100" cy="141" r="4" fill="#4d8eff" />
+      <rect x="114" y="138" width="64" height="5" rx="2.5" fill="rgba(255,255,255,0.28)" />
+      <rect x="284" y="122" width="116" height="38" rx="6" fill="#0d0f13" stroke="rgba(255,255,255,0.14)" />
+      <circle cx="304" cy="141" r="4" fill="rgba(255,255,255,0.45)" />
+      <rect x="318" y="138" width="64" height="5" rx="2.5" fill="rgba(255,255,255,0.28)" />
+      <rect x="174" y="170" width="132" height="28" rx="14" fill="#0d0f13" stroke="rgba(255,255,255,0.14)" />
+      <rect x="198" y="182" width="84" height="4" rx="2" fill="rgba(77,142,255,0.6)" />
     </svg>
   );
 
   if (name === "CreatorGrid") return (
-    <svg className="project-art" viewBox="0 0 520 260" role="img" aria-label="Architecture preview of CreatorGrid analytics and pipeline UI">
-      <defs>
-        <linearGradient id="cgGrad" x1="0" x2="1" y1="0" y2="1">
-          <stop stopColor="#0b2024" />
-          <stop offset="1" stopColor="#091119" />
-        </linearGradient>
-      </defs>
-      <rect x="44" y="28" width="432" height="204" rx="14" fill="url(#cgGrad)" stroke="#34d399" strokeOpacity=".28" />
-      <rect x="64" y="46" width="392" height="26" rx="6" fill="#070c12" stroke="#ffffff" strokeOpacity=".06" />
-      <rect x="78" y="55" width="72" height="8" rx="4" fill="#34d399" fillOpacity=".65" />
-      <rect x="160" y="55" width="46" height="8" rx="4" fill="#1e293b" />
-      <rect x="216" y="55" width="46" height="8" rx="4" fill="#1e293b" />
-      <rect x="64" y="86" width="128" height="126" rx="10" fill="#0e1b22" stroke="#ffffff" strokeOpacity=".07" />
-      <circle cx="128" cy="126" r="21" fill="#123135" stroke="#34d399" strokeOpacity=".7" strokeWidth="1.5" />
-      <path d="M100 172c3-16 14-24 28-24s25 8 28 24" fill="#1b4346" />
-      <rect x="86" y="186" width="84" height="6" rx="3" fill="#94a3b8" fillOpacity=".65" />
-      <rect x="206" y="86" width="250" height="58" rx="10" fill="#0e1b22" stroke="#ffffff" strokeOpacity=".07" />
-      <circle cx="232" cy="115" r="12" fill="#38bdf8" fillOpacity=".2" stroke="#38bdf8" strokeOpacity=".75" />
-      <rect x="256" y="106" width="132" height="6" rx="3" fill="#e2e8f0" fillOpacity=".8" />
-      <rect x="256" y="120" width="90" height="5" rx="2.5" fill="#64748b" />
-      <rect x="206" y="156" width="250" height="56" rx="10" fill="#0e1b22" stroke="#ffffff" strokeOpacity=".07" />
-      <path d="M228 198v-16m26 16v-26m26 26v-19m26 19v-32m26 32v-22m26 22v-28m26 28v-24m26 24v-30" stroke="#34d399" strokeWidth="8" strokeLinecap="round" strokeOpacity=".82" />
+    <svg className="project-art" viewBox="0 0 480 240" role="img" aria-label="Wireframe preview of CreatorGrid analytics and pipeline">
+      <rect x="32" y="24" width="416" height="192" rx="8" fill="#111317" stroke="rgba(255,255,255,0.1)" />
+      <line x1="32" y1="54" x2="448" y2="54" stroke="rgba(255,255,255,0.07)" />
+      <rect x="52" y="36" width="62" height="6" rx="3" fill="rgba(255,255,255,0.26)" />
+      <rect x="128" y="36" width="40" height="6" rx="3" fill="rgba(255,255,255,0.1)" />
+      <rect x="52" y="72" width="114" height="124" rx="6" fill="#0d0f13" stroke="rgba(255,255,255,0.07)" />
+      <circle cx="109" cy="112" r="18" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="1.25" />
+      <path d="M84 156c4-14 13-21 25-21s21 7 25 21" fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="1.25" />
+      <rect x="74" y="174" width="70" height="5" rx="2.5" fill="rgba(255,255,255,0.14)" />
+      <rect x="180" y="72" width="248" height="54" rx="6" fill="#0d0f13" stroke="rgba(255,255,255,0.07)" />
+      <circle cx="206" cy="99" r="9" fill="rgba(77,142,255,0.22)" stroke="#4d8eff" strokeWidth="1.25" />
+      <rect x="228" y="92" width="136" height="5" rx="2.5" fill="rgba(255,255,255,0.26)" />
+      <rect x="228" y="104" width="84" height="4" rx="2" fill="rgba(255,255,255,0.1)" />
+      <rect x="180" y="140" width="248" height="56" rx="6" fill="#0d0f13" stroke="rgba(255,255,255,0.07)" />
+      <path d="M204 182v-14m28 14v-24m28 24v-16m28 16v-30m28 30v-20m28 20v-26m28 26v-18m28 18v-28" stroke="#4d8eff" strokeWidth="6" strokeLinecap="round" strokeOpacity="0.82" />
     </svg>
   );
 
   return (
-    <svg className="project-art" viewBox="0 0 520 260" role="img" aria-label="Architecture preview of FlowForge workflow execution engine">
-      <defs>
-        <linearGradient id="ffGrad" x1="0" x2="1" y1="0" y2="1">
-          <stop stopColor="#0d1b2d" />
-          <stop offset="1" stopColor="#090e18" />
-        </linearGradient>
-      </defs>
-      <rect x="44" y="28" width="432" height="204" rx="14" fill="url(#ffGrad)" stroke="#38bdf8" strokeOpacity=".28" />
-      <path d="M158 130h68m68 0h68M260 76v32m0 44v32" fill="none" stroke="#38bdf8" strokeOpacity=".55" strokeWidth="2" strokeDasharray="4 5" />
-      <rect x="66" y="102" width="92" height="56" rx="10" fill="#102033" stroke="#38bdf8" strokeOpacity=".5" />
-      <circle cx="86" cy="122" r="5" fill="#34d399" />
-      <rect x="98" y="119" width="42" height="5" rx="2.5" fill="#e2e8f0" fillOpacity=".8" />
-      <rect x="82" y="136" width="58" height="4" rx="2" fill="#475569" />
-
-      <rect x="214" y="42" width="92" height="42" rx="10" fill="#102033" stroke="#818cf8" strokeOpacity=".5" />
-      <rect x="232" y="60" width="56" height="5" rx="2.5" fill="#c7d2fe" fillOpacity=".8" />
-
-      <rect x="214" y="176" width="92" height="42" rx="10" fill="#102033" stroke="#34d399" strokeOpacity=".5" />
-      <rect x="232" y="194" width="56" height="5" rx="2.5" fill="#a7f3d0" fillOpacity=".8" />
-
-      <rect x="362" y="102" width="92" height="56" rx="10" fill="#102033" stroke="#38bdf8" strokeOpacity=".5" />
-      <circle cx="382" cy="122" r="5" fill="#38bdf8" />
-      <rect x="394" y="119" width="42" height="5" rx="2.5" fill="#e2e8f0" fillOpacity=".8" />
-      <rect x="378" y="136" width="58" height="4" rx="2" fill="#475569" />
-
-      <circle cx="260" cy="130" r="24" fill="#0f2c44" stroke="#38bdf8" strokeWidth="2" />
-      <path d="M251 130h18m-9-9v18" stroke="#7dd3fc" strokeWidth="2.2" strokeLinecap="round" />
+    <svg className="project-art" viewBox="0 0 480 240" role="img" aria-label="Wireframe preview of FlowForge workflow engine">
+      <rect x="32" y="24" width="416" height="192" rx="8" fill="#111317" stroke="rgba(255,255,255,0.1)" />
+      <path d="M148 120h68m48 0h68M240 72v26m0 44v26" fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="1.25" strokeDasharray="3 4" />
+      <rect x="56" y="96" width="92" height="48" rx="6" fill="#0d0f13" stroke="rgba(255,255,255,0.14)" />
+      <rect x="74" y="114" width="52" height="5" rx="2.5" fill="rgba(255,255,255,0.28)" />
+      <rect x="74" y="126" width="36" height="4" rx="2" fill="rgba(255,255,255,0.1)" />
+      <rect x="194" y="38" width="92" height="36" rx="6" fill="#0d0f13" stroke="rgba(255,255,255,0.14)" />
+      <rect x="214" y="53" width="52" height="5" rx="2.5" fill="rgba(255,255,255,0.22)" />
+      <rect x="194" y="166" width="92" height="36" rx="6" fill="#0d0f13" stroke="rgba(255,255,255,0.14)" />
+      <rect x="214" y="181" width="52" height="5" rx="2.5" fill="rgba(255,255,255,0.22)" />
+      <rect x="332" y="96" width="92" height="48" rx="6" fill="#0d0f13" stroke="rgba(255,255,255,0.14)" />
+      <rect x="350" y="114" width="52" height="5" rx="2.5" fill="rgba(255,255,255,0.28)" />
+      <rect x="350" y="126" width="36" height="4" rx="2" fill="rgba(255,255,255,0.1)" />
+      <circle cx="240" cy="120" r="22" fill="#0d0f13" stroke="#4d8eff" strokeWidth="1.5" />
+      <path d="M232 120h16m-8-8v16" stroke="#4d8eff" strokeWidth="1.75" strokeLinecap="round" />
     </svg>
   );
 }

@@ -18,12 +18,11 @@ export function CopyEmailButton({ email }: { email: string }) {
   return (
     <button
       type="button"
-      className={`button button-ghost ${copied ? "copied" : ""}`}
+      className="copy-email-link"
       onClick={handleCopy}
       aria-label={`Copy email address ${email}`}
     >
-      <span className="copy-icon" aria-hidden="true">{copied ? "✓" : "⧉"}</span>
-      {copied ? "Copied email" : email}
+      {copied ? "Copied to clipboard" : email}
     </button>
   );
 }
