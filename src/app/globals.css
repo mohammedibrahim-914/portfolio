@@ -848,9 +848,13 @@ button:focus-visible {
 }
 
 .stack-mark {
-  color: var(--accent);
+  color: var(--text-secondary);
   font-size: var(--text-sm);
   font-weight: 600;
+}
+
+.stack-item:hover .stack-mark {
+  color: var(--accent);
 }
 
 .stack-copy {
@@ -1175,6 +1179,7 @@ button:focus-visible {
   height: 18px;
   object-fit: cover;
   border-radius: 3px;
+  filter: url(#preply-monochrome);
 }
 
 .certification-icon svg {
