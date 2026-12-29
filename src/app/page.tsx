@@ -9,6 +9,7 @@ import { MagneticLink } from "@/components/MagneticLink";
 import { Certifications, SocialLinks, Toolbox } from "@/components/Toolbox";
 import { Reveal } from "@/components/Reveal";
 import { GenerativePortrait } from "@/components/GenerativePortrait";
+import { TypedName } from "@/components/TypedName";
 
 function SectionHeading({
   number,
@@ -44,11 +45,7 @@ export default function Home() {
           <div className="hero-scrim" aria-hidden="true" />
           <div className="hero-inner">
             <div className="hero-copy">
-              <h1>
-                Mohammed
-                <br />
-                Ibrahim
-              </h1>
+              <TypedName />
               <p className="hero-summary">
                 Computer Engineering student designing full-stack software, workflow engines, and applied AI systems.
               </p>
