@@ -10,6 +10,28 @@ import { Certifications, SocialLinks, Toolbox } from "@/components/Toolbox";
 import { Reveal } from "@/components/Reveal";
 import { GenerativePortrait } from "@/components/GenerativePortrait";
 
+function SectionHeading({
+  number,
+  label,
+  title,
+  note,
+}: {
+  number: string;
+  label: string;
+  title: string;
+  note?: string;
+}) {
+  return (
+    <div className="section-header">
+      <div className="section-heading-copy">
+        <div className="section-eyebrow"><span>{number}</span><i />{label}</div>
+        <h2>{title}</h2>
+      </div>
+      {note && <p className="section-note">{note}</p>}
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -35,18 +57,18 @@ export default function Home() {
                   Explore work <span aria-hidden="true">→</span>
                 </MagneticLink>
               </div>
+              <div className="hero-facts" aria-label="Profile details">
+                <div><span>Based in</span><strong>{portfolio.location}</strong></div>
+                <div><span>Studying at</span><strong>{portfolio.education[0].institution}</strong></div>
+                <div><span>Graduating</span><strong>November 2028</strong></div>
+              </div>
             </div>
           </div>
         </section>
 
         <div className="page-shell">
           <section className="section" id="work">
-            <div className="section-header">
-              <h2>Selected work</h2>
-              <p className="section-note">
-                Select a build to inspect its architecture, stack, and repository.
-              </p>
-            </div>
+            <SectionHeading number="01" label="Selected work" title="Projects with a purpose" note="Choose a build to explore its approach, technology, and repository." />
             <Reveal>
               <WorkShowcase />
             </Reveal>
@@ -56,7 +78,8 @@ export default function Home() {
             <div className="about-grid">
               <GenerativePortrait />
               <div className="about-copy">
-                <h2>About</h2>
+                <div className="section-eyebrow"><span>02</span><i />About Mohammed</div>
+                <h2>Curious by nature.<br />Builder by practice.</h2>
                 {portfolio.about.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -70,24 +93,14 @@ export default function Home() {
           </section>
 
           <section className="section" id="stack">
-            <div className="section-header">
-              <h2>Technical stack</h2>
-              <p className="section-note">
-                Languages, frameworks, databases, and developer tooling across my projects.
-              </p>
-            </div>
+            <SectionHeading number="03" label="Tools and technologies" title="A practical toolkit" note="Languages, frameworks, databases, and developer tools I use across my projects." />
             <Reveal>
               <Toolbox />
             </Reveal>
           </section>
 
           <section className="section" id="experience">
-            <div className="section-header">
-              <h2>Experience</h2>
-              <p className="section-note">
-                Technical leadership, campus coordination, and tutoring roles across university and community settings.
-              </p>
-            </div>
+            <SectionHeading number="04" label="Experience and leadership" title="Learning by doing" note="Technical leadership, campus coordination, and tutoring across university and community settings." />
             <div className="experience-list">
               {portfolio.experience.map((item) => (
                 <Reveal key={item.role}>
@@ -123,9 +136,7 @@ export default function Home() {
           </section>
 
           <section className="section" id="research">
-            <div className="section-header">
-              <h2>Research</h2>
-            </div>
+            <SectionHeading number="05" label="Research" title="Trust in the supply chain" />
             <Reveal>
               <div className="research-plate">
                 <div className="research-side">
@@ -143,9 +154,7 @@ export default function Home() {
           </section>
 
           <section className="section" id="education">
-            <div className="section-header">
-              <h2>Education and certifications</h2>
-            </div>
+            <SectionHeading number="06" label="Education" title="Building the foundations" />
             <div className="education-grid">
               {portfolio.education.map((item) => (
                 <Reveal key={item.institution}>

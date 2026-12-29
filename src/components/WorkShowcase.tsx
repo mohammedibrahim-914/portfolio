@@ -1,12 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { portfolio } from "@/data/portfolio";
 import { ProjectArtwork } from "@/components/ProjectArtwork";
 
 export function WorkShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const active = portfolio.projects[activeIndex];
+
+  const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex = index;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") nextIndex = (index + 1) % portfolio.projects.length;
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft") nextIndex = (index - 1 + portfolio.projects.length) % portfolio.projects.length;
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = portfolio.projects.length - 1;
+    else return;
+
+    event.preventDefault();
+    setActiveIndex(nextIndex);
+    tabRefs.current[nextIndex]?.focus();
+  };
 
   return (
     <div className="showcase">
@@ -18,11 +32,16 @@ export function WorkShowcase() {
               key={project.name}
               type="button"
               role="tab"
+              id={`project-tab-${index}`}
+              aria-controls="project-detail"
+              tabIndex={isActive ? 0 : -1}
               aria-selected={isActive}
               className={`showcase-tab ${isActive ? "is-active" : ""}`}
+              ref={(element) => { tabRefs.current[index] = element; }}
               onClick={() => setActiveIndex(index)}
               onMouseEnter={() => setActiveIndex(index)}
               onFocus={() => setActiveIndex(index)}
+              onKeyDown={(event) => onTabKeyDown(event, index)}
             >
               <span className="showcase-tab-head">
                 <span className="showcase-tab-title">{project.name}</span>
@@ -34,7 +53,7 @@ export function WorkShowcase() {
         })}
       </div>
 
-      <div className="showcase-stage" role="tabpanel" aria-label={active.name}>
+      <div className="showcase-stage" id="project-detail" role="tabpanel" aria-labelledby={`project-tab-${activeIndex}`} tabIndex={0}>
         <div className="showcase-stage-inner" key={active.name}>
           <div className="showcase-visual">
             <ProjectArtwork name={active.name} />
@@ -47,7 +66,9 @@ export function WorkShowcase() {
             <h3>{active.name}</h3>
             <p>{active.description}</p>
             <div className="showcase-foot">
-              <span className="work-stack">{active.stack.join(" · ")}</span>
+              <div className="work-stack" aria-label="Technology stack">
+                {active.stack.map((technology) => <span className="work-stack-chip" key={technology}>{technology}</span>)}
+              </div>
               <a
                 href={active.href}
                 className="inline-link"
