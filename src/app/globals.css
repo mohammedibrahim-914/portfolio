@@ -9,6 +9,7 @@
   --text-secondary: #a1a3aa;
   --text-muted: #767982;
   --accent: #ff4d1c;
+  --accent-gold: #e4bd69;
 
   /* Strictly 3 body font sizes below the hero */
   --text-heading: clamp(1.7rem, 3vw, 2.35rem);
@@ -773,16 +774,18 @@ button:focus-visible {
 }
 
 .stack-item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 18px 0;
   border-bottom: 1px solid var(--line);
-  transition: border-color var(--duration-fast) var(--ease-out);
+  transition: border-color var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out), background-color var(--duration-base) var(--ease-out);
 }
 
 .stack-item:hover {
   border-bottom-color: var(--line-strong);
+  transform: translateX(5px);
 }
 
 .stack-icon {
@@ -792,6 +795,17 @@ button:focus-visible {
   display: grid;
   place-items: center;
   color: var(--text-secondary);
+  transition: color var(--duration-base) var(--ease-out), filter var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+}
+
+.stack-item:hover .stack-icon {
+  color: var(--accent-gold);
+  filter: drop-shadow(0 0 8px rgba(228, 189, 105, 0.38));
+  transform: translateY(-2px) scale(1.08);
+}
+
+.stack-item:hover .stack-mark {
+  color: var(--accent);
 }
 
 .stack-icon svg {
@@ -831,16 +845,37 @@ button:focus-visible {
 }
 
 .experience-row {
+  position: relative;
   display: grid;
   grid-template-columns: 210px minmax(0, 1fr);
   gap: 32px;
   padding: 30px 0;
   border-bottom: 1px solid var(--line);
-  transition: border-color var(--duration-base) var(--ease-out);
+  transition: border-color var(--duration-base) var(--ease-out), background-color var(--duration-base) var(--ease-out), padding-left var(--duration-base) var(--ease-out);
 }
 
 .experience-row:hover {
   border-bottom-color: var(--line-strong);
+  padding-left: 8px;
+  background: linear-gradient(90deg, rgba(255, 77, 28, 0.055), transparent 62%);
+}
+
+.experience-main,
+.experience-period {
+  transition: transform var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
+}
+
+.experience-row:hover .experience-period {
+  color: var(--accent-gold);
+}
+
+.experience-row:hover .organization-logo-image {
+  filter: saturate(1.12) brightness(1.08);
+  transform: scale(1.04);
+}
+
+.organization-logo-image {
+  transition: filter var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
 }
 
 .experience-period {
@@ -1007,7 +1042,17 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 6px 0;
+  padding: 10px 12px;
+  margin: -4px -12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  transition: border-color var(--duration-base) var(--ease-out), background-color var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+}
+
+.certification-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(228, 189, 105, 0.2);
+  background: linear-gradient(110deg, rgba(228, 189, 105, 0.065), rgba(255, 77, 28, 0.025));
 }
 
 .certification-icon {
@@ -1017,6 +1062,21 @@ button:focus-visible {
   display: grid;
   place-items: center;
   color: var(--text-muted);
+  transition: color var(--duration-base) var(--ease-out), filter var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+}
+
+.certification-card:hover .certification-icon {
+  color: var(--accent-gold);
+  filter: drop-shadow(0 0 9px rgba(228, 189, 105, 0.48));
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.certification-card:hover .certification-icon.google {
+  color: #fbbc04;
+}
+
+.certification-card:hover .certification-icon.anthropic {
+  color: #dcbda7;
 }
 
 .certification-icon svg {
