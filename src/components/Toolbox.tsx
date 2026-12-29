@@ -109,13 +109,6 @@ function AwardIcon() {
 export function Certifications() {
   return (
     <div className="certification-list">
-      <svg aria-hidden="true" width="0" height="0" className="icon-filter-defs">
-        <defs>
-          <filter id="preply-monochrome" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="matrix" values="0 0 0 0 0.65  0 0 0 0 0.65  0 0 0 0 0.65  -1 0 0 0 1" />
-          </filter>
-        </defs>
-      </svg>
       {portfolio.certifications.map((certification) => {
         const [name, issuer = "Certificate"] = certification.split(" · ");
         const issuerIcon = issuer === "Google" ? siGoogle : issuer === "Anthropic" ? siAnthropic : null;
