@@ -1,9 +1,9 @@
-import Image from "next/image";
 import { portfolio } from "@/data/portfolio";
 import { Navbar } from "@/components/Navbar";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { TechFieldScene } from "@/components/TechFieldScene";
 import { WorkShowcase } from "@/components/WorkShowcase";
+import { ExperienceShowcase } from "@/components/ExperienceShowcase";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { MagneticLink } from "@/components/MagneticLink";
 import { Certifications, SocialLinks, Toolbox } from "@/components/Toolbox";
@@ -101,38 +101,7 @@ export default function Home() {
 
           <section className="section" id="experience">
             <SectionHeading number="04" label="Experience and leadership" title="Learning by doing" note="Technical leadership, campus coordination, and tutoring across university and community settings." />
-            <div className="experience-list">
-              {portfolio.experience.map((item) => (
-                <Reveal key={item.role}>
-                  <article className="experience-row">
-                    <div className="experience-period">
-                      <span>{item.period}</span>
-                      <span className="experience-location">{item.location}</span>
-                    </div>
-                    <div className="experience-main">
-                      <h3>{item.role}</h3>
-                      <div className="experience-org">
-                        {item.affiliations.map((affiliation) => (
-                          <span className="experience-affiliation" key={affiliation.name}>
-                            <span className={`organization-logo ${affiliation.style}`} aria-hidden="true">
-                              <Image
-                                className="organization-logo-image"
-                                src={affiliation.logo}
-                                alt=""
-                                fill
-                                sizes="40px"
-                              />
-                            </span>
-                            <span>{affiliation.name}</span>
-                          </span>
-                        ))}
-                      </div>
-                      <p>{item.details}</p>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal><ExperienceShowcase /></Reveal>
           </section>
 
           <section className="section" id="research">

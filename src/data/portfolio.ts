@@ -16,7 +16,7 @@ export const portfolio = {
     "My university roles have developed the communication and coordination skills that complement my technical work. As Technical Lead for Under25, I help plan event technology and coordinate on-the-day operations. As Marketing and PR Lead for the Society of Women Engineers, I contribute to outreach, content, and communications; as a Student Placement Coordinator, I help connect students with university information. I’ve also supported sponsorship, stall management, and event logistics for Invincia.",
     "Earlier, I was a peer tutor at Anjiz Center in Oman, supporting digital literacy and English conversation. That experience, along with my campus roles, strengthened my ability to explain ideas clearly, work with people across different backgrounds, and keep projects moving through thoughtful coordination.",
   ],
-  principles: ["Stay curious", "Make it useful", "Care about the details"],
+  principles: ["Explore how things work", "Build for real people", "Finish with care"],
   projects: [
     {
       number: "01",
