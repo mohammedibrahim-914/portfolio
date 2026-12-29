@@ -851,13 +851,15 @@ button:focus-visible {
   gap: 32px;
   padding: 30px 0;
   border-bottom: 1px solid var(--line);
-  transition: border-color var(--duration-base) var(--ease-out), background-color var(--duration-base) var(--ease-out), padding-left var(--duration-base) var(--ease-out);
+  transition: border-color var(--duration-base) var(--ease-out), background-color var(--duration-base) var(--ease-out), padding-left var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
 }
 
-.experience-row:hover {
+.experience-row:hover,
+.experience-row:focus-within {
   border-bottom-color: var(--line-strong);
   padding-left: 8px;
-  background: linear-gradient(90deg, rgba(255, 77, 28, 0.055), transparent 62%);
+  background: linear-gradient(90deg, rgba(255, 77, 28, 0.09), rgba(255, 77, 28, 0.025) 42%, transparent 74%);
+  box-shadow: inset 3px 0 18px -14px rgba(255, 77, 28, 0.95);
 }
 
 .experience-main,
@@ -897,6 +899,14 @@ button:focus-visible {
   font-size: var(--text-body);
   font-weight: 600;
   color: var(--text);
+  transition: color var(--duration-base) var(--ease-out), text-shadow var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+}
+
+.experience-row:hover .experience-main h3,
+.experience-row:focus-within .experience-main h3 {
+  color: #ff744d;
+  text-shadow: 0 0 20px rgba(255, 77, 28, 0.28);
+  transform: translateX(3px);
 }
 
 .experience-org {
@@ -940,6 +950,28 @@ button:focus-visible {
   color: var(--text-secondary);
   font-size: var(--text-body);
   line-height: 1.65;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: max-height var(--duration-slow) var(--ease-out), opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out), margin-top var(--duration-base) var(--ease-out);
+}
+
+.experience-row:hover .experience-main p,
+.experience-row:focus-within .experience-main p {
+  max-height: 8rem;
+  margin-top: 12px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: none), (max-width: 960px) {
+  .experience-main p {
+    max-height: 8rem;
+    margin-top: 12px;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Research Monograph Plate */
