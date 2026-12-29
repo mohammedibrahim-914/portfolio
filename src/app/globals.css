@@ -832,8 +832,8 @@ button:focus-visible {
 }
 
 .stack-item:hover .stack-icon {
-  color: var(--accent-gold);
-  filter: drop-shadow(0 0 8px rgba(228, 189, 105, 0.38));
+  color: var(--accent);
+  filter: drop-shadow(0 0 8px rgba(255, 77, 28, 0.42));
   transform: translateY(-2px) scale(1.08);
 }
 
@@ -1116,8 +1116,7 @@ button:focus-visible {
 
 .certification-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(228, 189, 105, 0.2);
-  background: linear-gradient(110deg, rgba(228, 189, 105, 0.065), rgba(255, 77, 28, 0.025));
+  border-color: rgba(255, 77, 28, 0.22);
 }
 
 .certification-icon {
@@ -1131,17 +1130,24 @@ button:focus-visible {
 }
 
 .certification-card:hover .certification-icon {
-  color: var(--accent-gold);
-  filter: drop-shadow(0 0 9px rgba(228, 189, 105, 0.48));
+  color: var(--accent);
+  filter: drop-shadow(0 0 9px rgba(255, 77, 28, 0.58));
   transform: scale(1.12) rotate(-4deg);
 }
 
 .certification-card:hover .certification-icon.google {
-  color: #fbbc04;
+  color: var(--accent);
 }
 
 .certification-card:hover .certification-icon.anthropic {
-  color: #dcbda7;
+  color: var(--accent);
+}
+
+.certification-icon img {
+  width: 18px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 3px;
 }
 
 .certification-icon svg {

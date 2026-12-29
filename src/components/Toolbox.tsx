@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
   siPython,
   siJavascript,
@@ -114,7 +115,7 @@ export function Certifications() {
         return (
           <article className="certification-card" key={certification}>
             <span className={`certification-icon ${issuer.toLowerCase()}`} aria-hidden="true">
-              {issuerIcon ? <svg viewBox="0 0 24 24" fill="currentColor"><path d={issuerIcon.path} /></svg> : <AwardIcon />}
+              {issuerIcon ? <svg viewBox="0 0 24 24" fill="currentColor"><path d={issuerIcon.path} /></svg> : issuer === "Preply" ? <Image src="/organizations/preply.png" alt="" width={18} height={18} /> : <AwardIcon />}
             </span>
             <span className="certification-copy"><strong>{name}</strong><small>{issuer}</small></span>
           </article>
