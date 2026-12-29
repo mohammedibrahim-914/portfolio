@@ -115,7 +115,7 @@ button:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   background: rgba(14, 15, 17, 0.84);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -1117,9 +1117,11 @@ button:focus-visible {
 .certification-card:hover {
   transform: translateY(-2px);
   border-color: rgba(255, 77, 28, 0.22);
+  box-shadow: 0 5px 24px rgba(255, 77, 28, 0.08);
 }
 
 .certification-icon {
+  position: relative;
   width: 24px;
   height: 24px;
   flex: 0 0 24px;
@@ -1129,10 +1131,33 @@ button:focus-visible {
   transition: color var(--duration-base) var(--ease-out), filter var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
 }
 
+.certification-icon::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(0.65);
+  transition: opacity 360ms var(--ease-out), transform 420ms var(--ease-out);
+}
+
 .certification-card:hover .certification-icon {
   color: var(--accent);
-  filter: drop-shadow(0 0 9px rgba(255, 77, 28, 0.58));
-  transform: scale(1.12) rotate(-4deg);
+  filter: drop-shadow(0 0 5px rgba(255, 77, 28, 0.85)) drop-shadow(0 0 13px rgba(255, 77, 28, 0.5));
+  transform: scale(1.14);
+}
+
+.certification-card:hover .certification-icon::before {
+  opacity: 0.34;
+  transform: scale(1.4);
+}
+
+.certification-card:hover .certification-copy strong {
+  color: #ff744d;
+  text-shadow: 0 0 16px rgba(255, 77, 28, 0.22);
 }
 
 .certification-card:hover .certification-icon.google {
@@ -1144,6 +1169,8 @@ button:focus-visible {
 }
 
 .certification-icon img {
+  position: relative;
+  z-index: 1;
   width: 18px;
   height: 18px;
   object-fit: cover;
@@ -1151,6 +1178,8 @@ button:focus-visible {
 }
 
 .certification-icon svg {
+  position: relative;
+  z-index: 1;
   width: 18px;
   height: 18px;
   display: block;
